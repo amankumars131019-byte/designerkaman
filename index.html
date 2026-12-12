@@ -59,30 +59,40 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 <button class="pill pause" id="pause" aria-pressed="false">❚❚ Pause motion</button>
 
 <style>
-.intro{min-height:86vh;display:grid;place-items:center;text-align:center;padding:80px 16px}
-.av{display:inline-flex;align-items:center;gap:7px;margin-bottom:18px}
-.av i{width:7px;height:7px;border-radius:50%;background:#1fbf5b;box-shadow:0 0 0 4px rgba(31,191,91,.18)}
-.intro p{max-width:330px;margin:14px auto 28px}
+.intro{min-height:92vh;display:grid;place-items:center;text-align:center;padding:90px 16px}
+.who{display:inline-flex;align-items:center;gap:10px;background:var(--card);border-radius:99px;padding:5px 14px 5px 5px;margin-bottom:26px}
+.who .ph{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2a3bff,#ff7ad9);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:500}
+.who i{width:7px;height:7px;border-radius:50%;background:#1fbf5b;box-shadow:0 0 0 4px rgba(31,191,91,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(31,191,91,0)}}
+.intro h1{font-weight:500;font-size:clamp(30px,4.6vw,56px);line-height:1.04;letter-spacing:-.045em;margin:0 auto;max-width:13em}
+.intro h1 span{color:var(--mute)}
+.intro p{max-width:440px;margin:18px auto 30px;font-size:16px}
 .intro .b{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:760px;margin:70px auto 0}
-.stats div{background:var(--card);border-radius:6px;padding:14px 12px;text-align:left}
-.stats b{display:block;font-weight:500;font-size:28px;letter-spacing:-.04em;color:var(--acc)}
+.cta .ar{transition:transform .25s}.cta:hover .ar{transform:translateX(4px)}
+.trust{margin-top:34px;font-size:13px;display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap}
+.trust b{font-weight:500;color:var(--ink);opacity:.55}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:880px;margin:64px auto 0}
+.stats div{background:var(--card);border-radius:10px;padding:20px 16px 18px;text-align:left;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s}
+.stats div:hover{transform:translateY(-4px);background:var(--pill)}
+.stats b{display:block;font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.05em;color:var(--acc);margin-bottom:10px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.note{font-size:12px;margin-top:22px}
+.note{font-size:12px;margin-top:20px;opacity:.7}
+.intro .rv:nth-child(2){transition-delay:.08s}.intro .rv:nth-child(3){transition-delay:.16s}.intro .rv:nth-child(4){transition-delay:.24s}
 </style>
 <section class="intro">
   <div>
-    <div class="av mute"><i></i>Available for full-time &amp; freelance</div>
-    <div>Creative Lead — brand, social &amp; motion</div>
-    <p class="mute">AI-powered visual storytelling. I lead design for 6+ automotive care brands at ManMachineWorks: reels, franchise branding, campaigns and AI video. Delhi NCR.</p>
-    <div class="b"><a class="cta" href="#" data-go="hire">Hire me</a><a class="cta ghost" href="#" data-go="cases">See case studies</a></div>
-    <div class="stats">
-      <div><b>6+</b><span class="mute">years in design &amp; video</span></div>
-      <div><b>6+</b><span class="mute">brands led at once</span></div>
-      <div><b>3</b><span class="mute">studios &amp; companies</span></div>
-      <div><b>2×</b><span class="mute">Employee of the Month</span></div>
+    <div class="who rv"><span class="ph">AK</span><span>Aman Kumar</span><i></i><span class="mute">Available</span></div>
+    <h1 class="rv">Creative lead for brand, social &amp; motion. <span>Powered by AI.</span></h1>
+    <p class="mute rv">6+ years of design and video. Right now I lead creative for 6+ automotive care brands at ManMachineWorks: reels, franchise branding, campaigns and AI video.</p>
+    <div class="b rv"><a class="cta" href="#" data-go="hire">Hire me</a><a class="cta ghost" href="#" data-go="cases">See case studies <span class="ar">→</span></a></div>
+    <div class="trust mute"><span>Worked with</span><b>ManMachineWorks</b><b>Exppress</b><b>Maxshine</b><b>JK Lakshmi Cement</b><b>TDM</b></div>
+    <div class="stats" id="stats">
+      <div class="rv"><b data-n="6" data-s="+">0</b><span class="mute">years in design &amp; video</span></div>
+      <div class="rv"><b data-n="6" data-s="+">0</b><span class="mute">brands led at once</span></div>
+      <div class="rv"><b data-n="3" data-s="">0</b><span class="mute">studios &amp; companies</span></div>
+      <div class="rv"><b data-n="2" data-s="×">0</b><span class="mute">Employee of the Month</span></div>
     </div>
-    <div class="note mute">Project visuals and reels on this page are placeholders until real work is added.</div>
+    <div class="note mute">Project visuals and reels are placeholders until real work is added.</div>
   </div>
 </section>
 
@@ -418,6 +428,12 @@ document.getElementById('f').onsubmit=e=>{e.preventDefault();
   document.getElementById('wa').href='https://wa.me/917065972510?text='+encodeURIComponent(msg);
   document.getElementById('sent').classList.add('on');e.target.style.display='none'};
 document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText('amankumarsunpath@gmail.com');e.target.textContent='Copied ✓'}catch{e.target.textContent='amankumarsunpath@gmail.com'}};
+
+// ===== STAT COUNT-UP =====
+const st=document.getElementById('stats');
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
+  st.querySelectorAll('b').forEach(b=>{const n=+b.dataset.n,sx=b.dataset.s,t0=performance.now();
+    const f=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v+sx;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})},{threshold:.4}).observe(st);
 
 // ===== FOOTER WORDMARK: reveal + spotlight =====
 const bg=document.querySelector('.big');
