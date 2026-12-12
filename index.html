@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ecebe7,#0f1013);--ink:light-dark(#141414,#efeee9);--mute:light-dark(#7d7b76,#8d8c88);--pill:light-dark(#dfddd8,#1d1e23);--card:light-dark(#e3e1dc,#17181c);--line:light-dark(#d6d4cf,#24252a);--btn:light-dark(#2a3bff,#5c6bff);--btnt:#fff;--acc:light-dark(#2a3bff,#7a86ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.006em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.006em;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--pill);border-radius:5px;padding:3px 8px;font-size:15px;border:0;color:var(--ink);font-family:inherit;cursor:pointer}
 .pill.dark{background:var(--btn);color:var(--btnt)}
@@ -294,7 +294,7 @@ textarea{min-height:96px;resize:vertical}
       <a class="cta" href="https://wa.me/917065972510?text=Hi%20Aman%2C%20saw%20your%20portfolio" target="_blank" rel="noopener">WhatsApp</a>
       <button class="cta ghost" id="cp" type="button">Copy email</button>
     </div>
-    <div class="mute" style="margin-top:12px">amankumarsunpath@gmail.com · +91 70659 72510</div>
+    <div class="mute" style="margin-top:12px"><span class="ct">amankumarsunpath@gmail.com</span> <span class="ct">+91 70659 72510</span></div>
     <div class="inf"><div><span class="mute">Works with</span><b>Brands, startups, agencies</b></div><div><span class="mute">One person for</span><b>Design, video + AI</b></div><div><span class="mute">Based in</span><b>Delhi NCR, works worldwide</b></div></div>
   </div>
   <div>
@@ -328,7 +328,7 @@ footer{padding:150px 8px 90px}
   <div class="fc">
     <div><span style="color:var(--ink)">designerkaman</span><a href="#" data-go="work">work</a><a href="#" data-go="cases">case studies</a><a href="#" data-go="ai">ai workflow</a><a href="#" data-go="about">about</a></div>
     <div><span>social</span><a href="https://www.behance.net/amankumargraphics" target="_blank" rel="noopener">behance</a><a href="#" data-go="hire">linkedin</a><a href="#" data-go="hire">instagram @designerkaman</a></div>
-    <div><span>email</span><span>amankumarsunpath@gmail.com</span></div>
+    <div class="em"><span>email</span><span>amankumarsunpath@gmail.com</span></div>
     <div><span>based in</span><span>Ghaziabad, Delhi NCR</span><span>open to remote</span></div>
   </div>
   <div class="big">designerkaman</div>
@@ -363,6 +363,50 @@ footer{padding:150px 8px 90px}
 <div class="cur" id="cur">view</div>
 <div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case study"><a class="pill x" href="#" id="cx">close ✕</a><div class="in" id="cin"></div></div>
 
+<style>
+/* ===== MOBILE POLISH ===== */
+@media(max-width:700px){
+ .sec{padding:84px 16px 0}
+ #work{padding:56px 16px 0}#more,#cases{padding:84px 16px 0!important}
+ #clients{padding-bottom:0}
+ .intro{min-height:0;padding:96px 18px 40px}
+ .intro h1{font-size:34px;max-width:11em}
+ .intro p{font-size:15px;margin:14px auto 24px}
+ .intro .b{flex-direction:column;align-items:stretch;max-width:320px;margin:0 auto}
+ .trust{margin-top:26px;gap:4px 14px}.trust span:first-child{flex-basis:100%}
+ .stats{margin-top:40px;gap:10px}
+ .stats b{font-size:54px;aspect-ratio:16/11}
+ .stats div>span{font-size:13px;line-height:1.3}
+ .note{margin-top:16px}
+ .mas{gap:28px}.col{gap:28px}
+ .mas .art,.g3 .art,.cs .art{aspect-ratio:4/3!important}
+ .cap{flex-direction:column;gap:2px;padding-top:9px}
+ .cap>div:last-child{font-size:13px}
+ .g3{grid-template-columns:minmax(0,1fr);row-gap:28px}
+ .cs{row-gap:28px}
+ .ba{aspect-ratio:4/5}
+ .ba .before::after{right:14px;font-size:13px}
+ .band{margin:84px 12px 0;padding:56px 18px 18px;border-radius:16px}
+ .band q{font-size:30px}
+ .bdg{margin-top:32px}
+ .sv,.sv.wide{min-height:0!important;padding:16px}
+ .sv .tg{margin-top:14px}
+ .svh .cta{width:100%}
+ #about{gap:24px}
+ .bio{font-size:19px}
+ .xc{padding:14px}
+ #hire .wrap{padding:22px 18px;border-radius:16px}
+ #hire .big2{font-size:32px}
+ #hire .lnk .cta{flex:1 1 0;padding:0 12px}
+ .ct{display:block}
+ footer{padding:96px 16px 96px}
+ .fc{justify-content:flex-start;gap:28px 16px}
+ .fc>div{flex:1 1 40%}
+ .fc>div.em{flex-basis:100%}
+ .big{margin-top:56px;font-size:13.4vw}
+ .h{font-size:14px}
+}
+</style>
 <script>
 {
 // ===== PROJECTS (placeholder art). To add real work: set img:'images/x.jpg' and video:'reels/x.mp4' =====
@@ -414,7 +458,7 @@ const tick=()=>{
   const prog=Math.min(1,Math.max(0,scrollY/(top.offsetHeight-innerHeight)));
   if(prog<1){wall.style.transform=`translateZ(${prog*700}px) rotateX(${rx}deg) rotateY(${ry}deg)`;}
   stage.style.opacity=1-prog*1.1;
-  bgv.style.opacity=Math.min(1,Math.max(0,(prog-.55)/.45));
+  bgv.style.opacity=Math.min(1,Math.max(0,(prog-.55)/.45))*(mob?.5:1);
   flt.classList.toggle('off',scrollY<innerHeight*1.2);
   requestAnimationFrame(tick);
 };
