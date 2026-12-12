@@ -184,29 +184,55 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 </section>
 
 <style>
-#svc,#about{max-width:760px;margin:0 auto}
+#svc{max-width:760px;margin:0 auto}
 .row{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line)}
 .row:last-child{border-bottom:1px solid var(--line)}
 .row span:last-child{color:var(--mute);transition:transform .3s}
 .row:hover{color:var(--acc)}.row:hover span:last-child{transform:translateX(4px);color:var(--acc)}
-#about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-@media(max-width:600px){#about{grid-template-columns:minmax(0,1fr)}}
-#about .ph{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,var(--card),var(--pill));display:grid;place-items:end start;padding:10px;font-size:13px;color:var(--mute)}
-.exp div{display:flex;gap:16px;padding:6px 0}.exp div span:first-child{width:86px;flex:none;color:var(--mute)}
+
 </style>
 <section class="sec"><div id="svc"><h2 class="h">Services</h2><div id="svl"></div></div></section>
+<style>
+#about{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){#about{grid-template-columns:minmax(0,1fr)}}
+.pc{position:sticky;top:70px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:radial-gradient(80% 60% at 70% 20%,#5c6bff,#2a3bff 45%,#121a7a);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+@media(max-width:820px){.pc{position:relative;top:0;aspect-ratio:5/4}}
+.pc .ini{position:absolute;right:-4%;bottom:14%;font-weight:500;font-size:clamp(120px,18vw,240px);letter-spacing:-.07em;line-height:.8;opacity:.16}
+.pc .tg{display:flex;gap:6px;flex-wrap:wrap}.pc .tg span{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:99px;padding:4px 10px;font-size:13px}
+.pc .nm{position:relative;font-weight:500;font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.05}
+.pc .nm small{display:block;font-size:14px;font-weight:400;letter-spacing:0;opacity:.75;margin-top:6px}
+.bio{font-size:clamp(19px,1.9vw,24px);line-height:1.35;letter-spacing:-.02em;margin:0 0 28px}
+.bio span{color:var(--mute)}
+.xg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(max-width:560px){.xg{grid-template-columns:minmax(0,1fr)}}
+.xc{position:relative;background:var(--card);border-radius:12px;padding:16px 16px 18px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s}
+.xc::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--acc);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.xc:hover{transform:translateY(-4px);background:var(--pill)}.xc:hover::before{width:100%}
+.xc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.xc .yr{font-size:13px;color:var(--mute)}
+.xc .now{font-size:12px;background:var(--btn);color:#fff;border-radius:99px;padding:2px 9px}
+.xc .lo{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:500;font-size:13px;flex:none}
+.xc h3{font:500 17px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.xc .co{color:var(--mute);margin:3px 0 12px}
+.xc ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:14px}
+.xc li{padding-left:14px;position:relative}.xc li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.xc.wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:22px}
+.chips span{background:var(--card);border-radius:99px;padding:5px 11px;font-size:13px;transition:background .25s,color .25s}
+.chips span:hover{background:var(--btn);color:#fff}
+.chips .ai{outline:1px solid var(--acc);outline-offset:-1px;color:var(--acc)}
+</style>
 <section class="sec" style="padding-top:110px"><div id="about">
-  <div class="ph">Portrait photo</div>
+  <div class="pc rv">
+    <div class="tg"><span>● Available</span><span>Ghaziabad, Delhi NCR</span></div>
+    <div class="ini">AK</div>
+    <div class="nm">Aman Kumar<small>Creative Lead · Brand, Social &amp; Motion<br>Portrait photo goes here</small></div>
+  </div>
   <div>
     <h2 class="h">About</h2>
-    <div>Aman Kumar. Senior Graphic Designer &amp; Video Editor with 6+ years across a car-care group, a creative agency and a global publishing house. I lead creative for multi-brand teams, cut cinematic reels, and bring AI into everyday design, and I mentor junior designers on using it well.</div>
-    <div class="exp" style="margin-top:20px">
-      <div><span>2024–now</span><span>Senior Graphic Designer &amp; Video Editor, ManMachineWorks, Noida</span></div>
-      <div><span>2022–24</span><span>Graphic Designer &amp; Video Editor, WhiteBunnie, Noida</span></div>
-      <div><span>2020–22</span><span>Graphic Designer, Continuum Content Solutions (remote)</span></div>
-      <div><span>2019</span><span>Graphic Design &amp; Video Editing, NSIC New Delhi</span></div>
-    </div>
-    <div class="mute" style="margin-top:18px">Photoshop, Illustrator, CorelDRAW, Figma, Canva, Premiere Pro, After Effects, CapCut, Lightroom, ChatGPT, Leonardo, Midjourney, Runway, Veo 3</div>
+    <p class="bio rv">I lead creative for multi-brand teams, cut cinematic reels and bring AI into everyday design. <span>6+ years across a car-care group, a creative agency and a global publishing house.</span></p>
+    <div class="xg" id="xg"></div>
+    <div class="chips" id="chips"></div>
   </div>
 </div></section>
 
@@ -406,6 +432,18 @@ const showCase=()=>{
 addEventListener('hashchange',showCase);showCase();
 document.getElementById('cx').onclick=e=>{e.preventDefault();history.replaceState(null,'',' ');showCase()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cs.classList.contains('on'))document.getElementById('cx').click()});
+
+// ===== EXPERIENCE =====
+const X=[
+ {yr:'May 2024 – now',now:1,r:'Senior Graphic Designer & Video Editor',c:'ManMachineWorks · Noida',lo:'MM',col:'#111',b:['Lead visuals for 6+ automotive care brands','Cinematic reels, promos, event edits','AI workflows with Veo 3, Leonardo, ChatGPT','Mentor junior designers on AI']},
+ {yr:'Jul 2022 – Apr 2024',r:'Graphic Designer & Video Editor',c:'WhiteBunnie · Noida',lo:'WB',col:'#ff5fa2',b:['Social creatives for client brands','Short-form video edits and motion','Employee of the Month']},
+ {yr:'Feb 2020 – Jun 2022',r:'Graphic Designer',c:'Continuum Content Solutions · Remote',lo:'CC',col:'#0f3b2e',b:['Magazine and editorial layouts','Image retouching for global publishing','Built a workflow the team still uses']},
+ {yr:'2019',r:'Graphic Design & Video Editing',c:'NSIC · New Delhi',lo:'ED',col:'#e8a33a',b:['Certification in design and video editing','Photoshop, Illustrator, Premiere, After Effects']},
+ {yr:'Recognition',r:'Achievements',c:'Across roles',lo:'★',col:'#2a3bff',b:['2× Employee of the Month','Google Certified Prompt Engineer','Production workflow still used at Continuum']}
+];
+document.getElementById('xg').innerHTML=X.map((x,i)=>`<div class="xc rv${i==0?' wide':''}"><div class="top"><div style="display:flex;gap:10px;align-items:center"><span class="lo" style="background:${x.col}">${x.lo}</span><span class="yr">${x.yr}</span></div>${x.now?'<span class="now">Current</span>':''}</div><h3>${x.r}</h3><div class="co">${x.c}</div><ul>${x.b.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+const T=['Photoshop','Illustrator','CorelDRAW','Figma','Canva','Premiere Pro','After Effects','CapCut','Lightroom'],TA=['ChatGPT','Leonardo','Midjourney','Runway','Veo 3'];
+document.getElementById('chips').innerHTML=T.map(t=>`<span>${t}</span>`).join('')+TA.map(t=>`<span class="ai">${t}</span>`).join('');
 
 // ===== SERVICES =====
 const S=['Brand identity + franchise branding','Social media creatives + carousels','Reels, short-form + cinematic edits','AI video production + prompting','Motion graphics + storyboards','Print-ready artwork','YouTube thumbnails'];
