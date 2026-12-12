@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designerkaman</title>
+<meta name="claude:search" content="A minimal, image-first portfolio website for a creative lead in brand, social, motion and AI video. Visitors look around a 3D curved wall of project tiles, scroll a client marquee, hover work cards that play reels, drag a before/after AI workflow slider, open case study pages and send a hire request. Stone-grey studio look with small Inter type and ultramarine blue buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#0f1013);--ink:light-dark(#141414,#efeee9);--mute:light-dark(#7d7b76,#8d8c88);--pill:light-dark(#dfddd8,#1d1e23);--card:light-dark(#e3e1dc,#17181c);--line:light-dark(#d6d4cf,#24252a);--btn:light-dark(#2a3bff,#5c6bff);--btnt:#fff;--acc:light-dark(#2a3bff,#7a86ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.006em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--pill);border-radius:5px;padding:3px 8px;font-size:15px;border:0;color:var(--ink);font-family:inherit;cursor:pointer}
+.pill.dark{background:var(--btn);color:var(--btnt)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 34px;border-radius:99px;background:var(--btn);color:var(--btnt);font:500 15px Inter,system-ui,sans-serif;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(42,59,255,.32);transition:transform .25s}
+.cta:hover{transform:scale(1.04)}.cta.ghost{background:var(--pill);color:var(--ink);box-shadow:none}
+.mute{color:var(--mute)}.sec{padding:150px 8px 0}.h{color:var(--mute);margin:0 0 14px;font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.pill:not(.dark):hover{background:var(--btn);color:#fff}
+nav{position:fixed;inset:6px 6px auto;display:flex;justify-content:space-between;align-items:flex-start;z-index:50;pointer-events:none}
+nav>*{pointer-events:auto}
+nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){nav .r .pill:not(.dark){display:none}}
+</style>
+<nav>
+  <a class="pill" href="#">designerkaman</a>
+  <div class="r">
+    <a class="pill" href="#" data-go="work">work</a>
+    <a class="pill" href="#" data-go="cases">case studies</a>
+    <a class="pill" href="#" data-go="ai">ai workflow</a>
+    <a class="pill" href="#" data-go="about">about</a>
+    <a class="pill dark" href="#" data-go="hire">hire me</a>
+  </div>
+</nav>
+
+<style>
+#top{height:190vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px}
+.wall{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.tile{position:absolute;border-radius:6px;overflow:hidden;backface-visibility:hidden}
+.hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);font-size:13px;white-space:nowrap}
+.pause{position:fixed;left:14px;bottom:14px;z-index:40}
+</style>
+<section id="top" aria-label="Project wall">
+  <div class="stage" id="stage"><div class="wall" id="wall"></div><div class="hint mute" id="hint">Move to look around, scroll to open</div></div>
+</section>
+<button class="pill pause" id="pause" aria-pressed="false">❚❚ Pause motion</button>
+
+<style>
+.intro{min-height:86vh;display:grid;place-items:center;text-align:center;padding:80px 16px}
+.av{display:inline-flex;align-items:center;gap:7px;margin-bottom:18px}
+.av i{width:7px;height:7px;border-radius:50%;background:#1fbf5b;box-shadow:0 0 0 4px rgba(31,191,91,.18)}
+.intro p{max-width:330px;margin:14px auto 28px}
+.intro .b{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:760px;margin:70px auto 0}
+.stats div{background:var(--card);border-radius:6px;padding:14px 12px;text-align:left}
+.stats b{display:block;font-weight:500;font-size:28px;letter-spacing:-.04em;color:var(--acc)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:12px;margin-top:22px}
+</style>
+<section class="intro">
+  <div>
+    <div class="av mute"><i></i>Available for full-time &amp; freelance</div>
+    <div>Creative Lead — brand, social &amp; motion</div>
+    <p class="mute">AI-powered visual storytelling. I lead design for 6+ automotive care brands at ManMachineWorks: reels, franchise branding, campaigns and AI video. Delhi NCR.</p>
+    <div class="b"><a class="cta" href="#" data-go="hire">Hire me</a><a class="cta ghost" href="#" data-go="cases">See case studies</a></div>
+    <div class="stats">
+      <div><b>6+</b><span class="mute">years in design &amp; video</span></div>
+      <div><b>6+</b><span class="mute">brands led at once</span></div>
+      <div><b>3</b><span class="mute">studios &amp; companies</span></div>
+      <div><b>2×</b><span class="mute">Employee of the Month</span></div>
+    </div>
+    <div class="note mute">Project visuals and reels on this page are placeholders until real work is added.</div>
+  </div>
+</section>
+
+<style>
+#clients{overflow:hidden;padding:0 0 30px}
+.track{display:flex;gap:6px;width:max-content;animation:mq 50s linear infinite}
+.track:hover,.paused .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lg{width:240px;height:112px;background:var(--card);border-radius:6px;position:relative;padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.lg b{position:absolute;inset:0 0 30px;display:grid;place-items:center;font-weight:500;font-size:19px;color:var(--mute);letter-spacing:-.02em}
+.lg i{position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.lg span{font-size:13px;color:var(--mute)}
+</style>
+<section id="clients" aria-label="Clients"><div class="track" id="track"></div></section>
+
+<style>
+#work{padding:120px 6px 0}
+.mas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:start}
+.col{display:grid;gap:22px}
+@media(max-width:700px){.mas{grid-template-columns:minmax(0,1fr)}}
+.card{display:block;cursor:none}
+.art{border-radius:6px;overflow:hidden;position:relative;background:var(--card)}
+.art>.a{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art>.a{transform:scale(1.025)}
+.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.card:hover .art video{opacity:1}
+.reel{position:absolute;inset:0;opacity:0;transition:opacity .4s;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%) 0 0/250% 100%}
+.card:hover .reel{opacity:1;animation:sw 1.6s linear infinite}
+@keyframes sw{to{background-position:-250% 0}}
+.badge{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 8px;border-radius:99px;backdrop-filter:blur(6px)}
+.cap{display:flex;justify-content:space-between;gap:12px;padding:7px 0 0}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+<section id="work" aria-label="Selected work"><div class="mas" id="mas"></div></section>
+
+<style>
+#ai .wrap{max-width:1100px;margin:0 auto}
+.ba{position:relative;aspect-ratio:16/8;border-radius:6px;overflow:hidden;user-select:none;touch-action:pan-y}
+.ba .s{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;font-size:13px}
+.ba .before{background:repeating-linear-gradient(0deg,#b9b7b2 0 1px,#cfcdc8 1px 22px),#cfcdc8;color:#444;filter:grayscale(1)}
+.ba .before::after{content:"Prompt: car on wet street, neon reflections, slow dolly-in, 35mm, night";position:absolute;left:14px;top:14px;right:40%;font:13px/1.5 Inter,sans-serif;color:#333;background:#e9e8e4;padding:10px 12px;border-radius:6px}
+.ba .after{background:radial-gradient(60% 70% at 70% 60%,#ff7ad9,#5b2a8a 50%,#0b0718);color:#fff;clip-path:inset(0 0 0 var(--x,50%))}
+.ba .after::before{content:"";position:absolute;left:52%;right:8%;bottom:20%;height:22%;border-radius:40% 40% 12% 12%;background:linear-gradient(#151520,#050508);box-shadow:0 18px 40px rgba(122,240,255,.35)}
+.ba .after .s{justify-content:flex-end}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba .bar::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:14px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}
+.steps div{background:var(--card);border-radius:6px;padding:14px 12px}
+.steps b{display:block;font-weight:500;color:var(--acc);margin-bottom:4px}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ba{aspect-ratio:4/3}.ba .before::after{right:14px}}
+</style>
+<section id="ai" class="sec" aria-label="AI workflow">
+  <div class="wrap">
+    <h2 class="h">AI workflow — drag to compare</h2>
+    <div class="ba" id="ba"><div class="s before">Prompt + storyboard</div><div class="s after"><div class="s">Final AI film frame</div></div><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <div class="steps">
+      <div><b>Brief</b><span class="mute">Campaign goal, audience, platform</span></div>
+      <div><b>Storyboard</b><span class="mute">Scenes, hooks, shot list</span></div>
+      <div><b>Generate</b><span class="mute">ChatGPT prompts, Leonardo, Midjourney, Veo 3, Runway</span></div>
+      <div><b>Edit + grade</b><span class="mute">Premiere, After Effects, sound, captions</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;row-gap:22px}
+@media(max-width:800px){.cs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cases" class="sec" aria-label="Case studies" style="padding-left:6px;padding-right:6px">
+  <h2 class="h" style="padding-left:2px">Case studies</h2>
+  <div class="cs" id="cs"></div>
+</section>
+
+<style>
+#more{padding:120px 6px 0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;row-gap:22px}
+@media(max-width:700px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="more" aria-label="More work"><h2 class="h" style="padding-left:2px">More work</h2><div class="g3" id="g3"></div></section>
+
+<style>
+.quote{max-width:460px;margin:0 auto;padding:150px 16px 0;text-align:center}
+</style>
+<section class="quote">
+  <div>“Designing is not just a job — it's how I express impact.”</div>
+  <div class="mute" style="margin-top:14px">Employee of the Month at ManMachineWorks &amp; WhiteBunnie · Google Certified Prompt Engineer · built a production workflow Continuum still runs on</div>
+</section>
+
+<style>
+#svc,#about{max-width:760px;margin:0 auto}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row span:last-child{color:var(--mute);transition:transform .3s}
+.row:hover{color:var(--acc)}.row:hover span:last-child{transform:translateX(4px);color:var(--acc)}
+#about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:600px){#about{grid-template-columns:minmax(0,1fr)}}
+#about .ph{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,var(--card),var(--pill));display:grid;place-items:end start;padding:10px;font-size:13px;color:var(--mute)}
+.exp div{display:flex;gap:16px;padding:6px 0}.exp div span:first-child{width:86px;flex:none;color:var(--mute)}
+</style>
+<section class="sec"><div id="svc"><h2 class="h">Services</h2><div id="svl"></div></div></section>
+<section class="sec" style="padding-top:110px"><div id="about">
+  <div class="ph">Portrait photo</div>
+  <div>
+    <h2 class="h">About</h2>
+    <div>Aman Kumar. Senior Graphic Designer &amp; Video Editor with 6+ years across a car-care group, a creative agency and a global publishing house. I lead creative for multi-brand teams, cut cinematic reels, and bring AI into everyday design, and I mentor junior designers on using it well.</div>
+    <div class="exp" style="margin-top:20px">
+      <div><span>2024–now</span><span>Senior Graphic Designer &amp; Video Editor, ManMachineWorks, Noida</span></div>
+      <div><span>2022–24</span><span>Graphic Designer &amp; Video Editor, WhiteBunnie, Noida</span></div>
+      <div><span>2020–22</span><span>Graphic Designer, Continuum Content Solutions (remote)</span></div>
+      <div><span>2019</span><span>Graphic Design &amp; Video Editing, NSIC New Delhi</span></div>
+    </div>
+    <div class="mute" style="margin-top:18px">Photoshop, Illustrator, CorelDRAW, Figma, Canva, Premiere Pro, After Effects, CapCut, Lightroom, ChatGPT, Leonardo, Midjourney, Runway, Veo 3</div>
+  </div>
+</div></section>
+
+<style>
+#hire .wrap{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:700px){#hire .wrap{grid-template-columns:minmax(0,1fr)}}
+.big2{font-weight:500;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.04em;margin:0 0 18px}
+form{display:grid;gap:6px}
+input,textarea,select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid transparent;border-radius:6px;padding:12px;width:100%}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)}
+textarea{min-height:96px;resize:vertical}
+.sent{display:none;background:var(--card);border-radius:6px;padding:14px}
+.sent.on{display:block}
+.lnk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+</style>
+<section id="hire" class="sec"><div class="wrap">
+  <div>
+    <h2 class="big2">Need a creative lead who also edits?</h2>
+    <div class="mute">Open to Creative Lead, Design Lead and Assistant Manager Design roles in Delhi NCR, plus remote and freelance projects.</div>
+    <div class="lnk" style="margin-top:22px">
+      <a class="cta" href="https://wa.me/917065972510?text=Hi%20Aman%2C%20saw%20your%20portfolio" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="cta ghost" id="cp" type="button">Copy email</button>
+    </div>
+    <div class="mute" style="margin-top:12px">amankumarsunpath@gmail.com · +91 70659 72510</div>
+  </div>
+  <div>
+    <form id="f">
+      <input id="fn" placeholder="Your name" required autocomplete="name">
+      <input id="fc" placeholder="Company" autocomplete="organization">
+      <select id="fr"><option>Full-time role</option><option>Freelance project</option><option>Just saying hi</option></select>
+      <textarea id="fm" placeholder="What do you need?"></textarea>
+      <button class="cta" type="submit" style="justify-self:start">Send request</button>
+    </form>
+    <div class="sent" id="sent"><div>Ready to send. Tap below to open it in WhatsApp.</div><div class="lnk"><a class="cta" id="wa" target="_blank" rel="noopener" href="#">Open in WhatsApp</a></div></div>
+  </div>
+</div></section>
+
+<style>
+footer{padding:150px 8px 90px}
+.fc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px}
+@media(max-width:600px){.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fc a,.fc span{display:block;overflow-wrap:anywhere;color:var(--mute);padding:2px 0}.fc a:hover{color:var(--acc)}
+.big{font-weight:500;font-size:clamp(56px,15.5vw,250px);letter-spacing:-.06em;line-height:1.05;padding-bottom:.04em;color:var(--acc);margin-top:90px;white-space:nowrap;overflow:hidden}
+</style>
+<footer>
+  <div class="fc">
+    <div><span style="color:var(--ink)">designerkaman</span><a href="#" data-go="work">work</a><a href="#" data-go="cases">case studies</a><a href="#" data-go="ai">ai workflow</a><a href="#" data-go="about">about</a></div>
+    <div><a href="https://www.behance.net/amankumargraphics" target="_blank" rel="noopener">behance</a><a href="#" data-go="hire">linkedin</a><a href="#" data-go="hire">instagram @designerkaman</a></div>
+    <div><span>email</span><span>amankumarsunpath@gmail.com</span></div>
+    <div><span>based in</span><span>Ghaziabad, Delhi NCR</span><span>open to remote</span></div>
+  </div>
+  <div class="big">designerkaman</div>
+  <div class="mute" style="margin-top:22px">© 2026 designerkaman</div>
+</footer>
+
+<style>
+.float{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;transition:opacity .4s,transform .4s}
+.float.off{opacity:0;transform:translate(-50%,20px);pointer-events:none}
+.cur{position:fixed;left:0;top:0;z-index:70;pointer-events:none;background:var(--btn);color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;transform:translate(-50%,-50%) scale(0);transition:transform .25s}
+.cur.on{transform:translate(-50%,-50%) scale(1)}
+@media(hover:none){.cur{display:none}.card{cursor:pointer}}
+/* case study page */
+.case{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;display:none}
+.case.on{display:block;animation:up .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.case .in{max-width:900px;margin:0 auto;padding:70px 8px 120px}
+.case .x{position:fixed;top:6px;right:6px;z-index:61}
+.case .hero{aspect-ratio:16/8;border-radius:6px;overflow:hidden;position:relative;margin:18px 0 30px}
+.case .hero>.a{position:absolute;inset:0}
+.case h1{font-weight:500;font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;line-height:1.05;margin:0}
+.case .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:4px}
+.case .meta>div{background:var(--card);border-radius:6px;padding:12px}
+.case .blk{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.case .blk ul{margin:0;padding-left:18px}
+.case .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:10px}
+.case .gal div{aspect-ratio:4/3;border-radius:6px;position:relative;overflow:hidden}
+.case .nx{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
+@media(max-width:640px){.case .blk{grid-template-columns:minmax(0,1fr);gap:6px}.case .meta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="float off" id="float"><a class="cta" href="#" data-go="hire">Hire me</a></div>
+<div class="cur" id="cur">view</div>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case study"><a class="pill x" href="#" id="cx">close ✕</a><div class="in" id="cin"></div></div>
+
+<script>
+{
+// ===== PROJECTS (placeholder art). To add real work: set img:'images/x.jpg' and video:'reels/x.mp4' =====
+const P=[
+ {n:'ManMachineWorks',d:'Brand films, reels + social for 6+ brands',t:'2024–now',w:'MMW',bg:'radial-gradient(120% 90% at 70% 20%,#3a3a3a,#0d0d0d)',fg:'#e9e9e9',acc:'#ff6a1a',v:1},
+ {n:'Exppress Car Wash',d:'Franchise kit, hoardings, storefronts',t:'2025',w:'EXPPRESS',bg:'linear-gradient(160deg,#ff6a1a,#c63d00)',fg:'#fff',acc:'#111'},
+ {n:'Maxshine India',d:'Product reels + motion',t:'2025',w:'shine',bg:'radial-gradient(90% 70% at 30% 30%,#e8c46a,#5a3d0c 70%,#1a1206)',fg:'#fff4d6',acc:'#fff',v:1},
+ {n:'JK Lakshmi Cement',d:'Campaign creatives',t:'2024',w:'STRONG',bg:'linear-gradient(180deg,#c9c7c2,#8e8b85)',fg:'#2a2826',acc:'#d22d26'},
+ {n:'AI Videos',d:'Product visualisation + AI ad films',t:'2025',w:'ai',bg:'radial-gradient(70% 60% at 60% 45%,#ff7ad9,#5b2a8a 55%,#120a24)',fg:'#fff',acc:'#7af0ff',v:1},
+ {n:'The Detailing Habitat',d:'Brand + motion invite',t:'2026',w:'Habitat',bg:'linear-gradient(150deg,#0f3b2e,#06150f)',fg:'#d9c08a',acc:'#d9c08a',v:1},
+ {n:'TDM',d:'Social creatives',t:'2024',w:'TDM',bg:'linear-gradient(135deg,#ffe3c9,#ffb38a)',fg:'#3b1d0a',acc:'#3b1d0a'},
+ {n:'Continuum',d:'Magazine pages + retouch',t:'2020–22',w:'Issue 07',bg:'#f1eee8',fg:'#111',acc:'#111'},
+ {n:'Mafra India',d:'Product creatives',t:'2025',w:'MAFRA',bg:'linear-gradient(200deg,#1b4dff,#0a1f66)',fg:'#fff',acc:'#ffd400'},
+ {n:'YouTube thumbnails',d:'Click-through design',t:'2025',w:'WOW?',bg:'linear-gradient(135deg,#ffd400,#ff3d3d)',fg:'#111',acc:'#fff'},
+ {n:'Brand identity',d:'Logo design + visual identity',t:'2023',w:'logo',bg:'linear-gradient(170deg,#f6f6f6,#dcdcdc)',fg:'#111',acc:'#2a3bff'},
+ {n:'AI video projects',d:'Storyboards + generated ads',t:'2025',w:'scene 01',bg:'radial-gradient(80% 60% at 50% 0%,#5a6b7a,#0b0f14)',fg:'#e8f1ff',acc:'#ffb000',v:1},
+ {n:'Social media posts',d:'Always-on brand content',t:'2025',w:'post',bg:'linear-gradient(135deg,#d7f5e4,#7fd6a6)',fg:'#0b3a22',acc:'#0b3a22'},
+ {n:'Shoppe designs',d:'Retail + storefront visuals',t:'2024',w:'shop',bg:'linear-gradient(160deg,#ffd6e7,#ff8fb8)',fg:'#4a0b25',acc:'#4a0b25'},
+];
+const art=(p,size)=>p.img?`<div class="a" style="background:#000 url('${p.img}') center/cover"></div>`:`<div class="a" style="background:${p.bg}">
+ <div style="position:absolute;width:46%;aspect-ratio:1;border-radius:50%;right:-8%;top:-10%;background:${p.acc};opacity:.18"></div>
+ <div style="position:absolute;left:7%;bottom:8%;right:7%;color:${p.fg};font-weight:500;letter-spacing:-.05em;line-height:.9;font-size:${size};white-space:nowrap;overflow:hidden">${p.w}</div>
+ <div style="position:absolute;left:7%;top:7%;width:22px;height:3px;background:${p.acc}"></div></div>`;
+
+// ===== 3D WALL =====
+const wall=document.getElementById('wall'),stage=document.getElementById('stage');
+const mob=innerWidth<700,R=mob?560:1050,cols=mob?7:15,rows=mob?4:5,span=mob?90:150,tw=mob?140:205;
+let h='';
+for(let c=0;c<cols;c++){
+  const a=-span/2+c*span/(cols-1);let y=(mob?-330:-620)+(c%3)*70;
+  for(let r=0;r<rows;r++){
+    const p=P[(c*5+r*7)%P.length],ht=tw*[1.3,.8,1.05,.72,1.2][(c+r)%5];
+    const op=Math.abs(a)>span*.38||(c*3+r)%7==0?.45:1;
+    h+=`<div class="tile" style="width:${tw}px;height:${ht}px;opacity:${op};transform:rotateY(${a}deg) translateZ(${-R}px) translate(-50%,${y}px)"><div class="art" style="position:absolute;inset:0">${art(p,mob?'32px':'46px')}</div></div>`;
+    y+=ht+14;
+  }
+}
+wall.innerHTML=h;
+let mx=0,my=0,cx=0,cy=0,drift=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const top=document.getElementById('top'),flt=document.getElementById('float');
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const tick=()=>{
+  if(!paused)drift+=mob?.006:.0025;
+  cx+=(mx-cx)*.06;cy+=(my-cy)*.06;
+  const ry=-cx*28+Math.sin(drift)*(mob?10:4),rx=cy*10;
+  const prog=Math.min(1,Math.max(0,scrollY/(top.offsetHeight-innerHeight)));
+  if(prog<1){wall.style.transform=`translateZ(${prog*700}px) rotateX(${rx}deg) rotateY(${ry}deg)`;}
+  stage.style.opacity=1-prog*1.1;
+  flt.classList.toggle('off',scrollY<innerHeight*1.2);
+  requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+if(matchMedia('(hover:none)').matches)document.getElementById('hint').textContent='Scroll to open';
+const pb=document.getElementById('pause');
+const setP=v=>{paused=v;document.body.classList.toggle('paused',v);pb.setAttribute('aria-pressed',v);pb.textContent=v?'▶ Play motion':'❚❚ Pause motion'};
+pb.onclick=()=>setP(!paused);setP(paused);
+
+// ===== MARQUEE =====
+const C=[['ManMachineWorks','6+ brands led'],['Exppress Car Wash','Franchise branding'],['Maxshine India','Reels + social'],['Mafra India','Product creatives'],['JK Lakshmi Cement','Campaign'],['TDM','Creatives'],['WhiteBunnie','Agency, 2 years'],['Continuum','Editorial design'],['The Detailing Habitat','Brand + invite film']];
+const lg=C.map(([n,s])=>`<div class="lg"><i></i><b>${n}</b><span>${s}</span></div>`).join('');
+document.getElementById('track').innerHTML=lg+lg;
+
+// ===== WORK GRIDS (v = has reel: plays on hover) =====
+const card=(p,ar,sz,href)=>`<a class="card rv" href="${href||'#'}"><div class="art" style="aspect-ratio:${ar}">${art(p,sz)}${p.video?`<video src="${p.video}" muted loop playsinline preload="none"></video>`:p.v?'<div class="reel"></div>':''}${p.v||p.video?'<span class="badge">▶ reel</span>':''}</div><div class="cap"><div>${p.n}<div class="mute">${p.d}</div></div><div class="mute">${p.t}</div></div></a>`;
+const big='clamp(46px,8vw,124px)';
+document.getElementById('mas').innerHTML=`<div class="col">${[[0,'4/5'],[3,'4/3'],[5,'1/1'],[7,'4/3']].map(([i,a])=>card(P[i],a,big)).join('')}</div><div class="col">${[[1,'4/3'],[4,'4/5'],[2,'4/3'],[6,'1/1']].map(([i,a])=>card(P[i],a,big)).join('')}</div>`;
+document.getElementById('g3').innerHTML=[8,9,10,11,12,13].map(i=>card(P[i],'4/3','clamp(34px,6vw,90px)')).join('');
+document.querySelectorAll('.card video').forEach(v=>{const c=v.closest('.card');c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause())});
+
+// ===== CASE STUDIES (facts from resume + Behance) =====
+const CS={
+ 'case-mmw':{p:0,t:'ManMachineWorks Group',s:'Visual storytelling for 6+ automotive care brands',role:'Senior Graphic Designer & Video Editor',yr:'May 2024 – now',tools:'Photoshop, Illustrator, Premiere, After Effects, Veo 3',
+  ch:'One design lead for six-plus brands (Exppress Car Wash, Maxshine India, Mafra India and more), across B2B and B2C, with every brand needing its own voice and steady monthly output.',
+  pr:['Brand-by-brand content systems for Instagram, Facebook and YouTube','Cinematic edits for promos, events, exhibitions and product showcases','Assisted shoots, then trim, colour grade, transitions and kinetic type','AI in the pipeline: ChatGPT for prompts, Leonardo for backgrounds, Veo 3 for video'],
+  out:['Posts, reels, motion graphics, thumbnails, banners, animated stories','Monthly campaign and launch ideas with marketing and strategy','Junior designers mentored on using AI creatively','Employee of the Month for creative excellence']},
+ 'case-exppress':{p:1,t:'Exppress Car Wash franchise kit',s:'One brand, applied to franchise stores across India',role:'Brand & print design',yr:'2024 – now',tools:'Illustrator, CorelDRAW, Photoshop',
+  ch:'Every new franchise store needs the full brand system on day one, built to print at every size from business cards to hoardings.',
+  pr:['A master template set for every format','Print-ready files with correct bleed, colour and resolution','Storefront mock-ups for approvals before production'],
+  out:['Stationery kits','Hoardings, flexes and standees','Brochures','Storefront visuals']},
+ 'case-ai':{p:4,t:'AI video & product visualisation',s:'Ad films made with AI, from storyboard to final cut',role:'AI video creator & editor',yr:'2025 – now',tools:'ChatGPT, Midjourney, Leonardo, Veo 3, Runway, Premiere',
+  ch:'Brands want ad-quality product films without a full shoot every time, made fast enough for social calendars.',
+  pr:['Storyboard and shot list first, then a prompt for every scene','Generate in Midjourney or Leonardo, animate in Veo 3 or Runway','Edit, sound design, grade and captions in Premiere'],
+  out:['AI product visualisation films','Storyboarded AI advertising concepts','Google Certified Prompt Engineer badge']}
+};
+const keys=Object.keys(CS);
+document.getElementById('cs').innerHTML=keys.map(k=>{const c=CS[k];return card({...P[c.p],n:c.t,d:c.s,t:'Case study'},'4/3','clamp(40px,6vw,90px)','#'+k)}).join('');
+const cs=document.getElementById('case'),cin=document.getElementById('cin');
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const showCase=()=>{
+  const k=location.hash.slice(1),c=CS[k];
+  if(!c){cs.classList.remove('on');document.body.style.overflow='';return}
+  const p=P[c.p],nk=keys[(keys.indexOf(k)+1)%keys.length];
+  cin.innerHTML=`<div class="mute">Case study</div><h1>${c.t}</h1><div class="mute" style="margin-top:8px">${c.s}</div>
+   <div class="hero">${art(p,'clamp(60px,12vw,160px)')}</div>
+   <div class="meta"><div><div class="mute">Role</div>${c.role}</div><div><div class="mute">When</div>${c.yr}</div><div><div class="mute">Tools</div>${c.tools}</div></div>
+   <div class="blk" style="margin-top:30px"><div class="mute">The challenge</div><div>${c.ch}</div></div>
+   <div class="blk"><div class="mute">The process</div><div>${li(c.pr)}</div></div>
+   <div class="blk"><div class="mute">What shipped</div><div>${li(c.out)}</div></div>
+   <div class="blk"><div class="mute">Gallery</div><div class="gal">${[0,1,2,3].map(i=>`<div>${art({...p,w:''},'10px')}</div>`).join('')}</div></div>
+   <a class="nx" href="#${nk}"><span>Next: ${CS[nk].t}</span><span>→</span></a>`;
+  cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden';
+};
+addEventListener('hashchange',showCase);showCase();
+document.getElementById('cx').onclick=e=>{e.preventDefault();history.replaceState(null,'',' ');showCase()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cs.classList.contains('on'))document.getElementById('cx').click()});
+
+// ===== SERVICES =====
+const S=['Brand identity + franchise branding','Social media creatives + carousels','Reels, short-form + cinematic edits','AI video production + prompting','Motion graphics + storyboards','Print-ready artwork','YouTube thumbnails'];
+document.getElementById('svl').innerHTML=S.map(s=>`<a class="row" href="#" data-go="hire"><span>${s}</span><span>→</span></a>`).join('');
+
+// ===== IN-PAGE NAV =====
+const ids={work:'work',cases:'cases',ai:'ai',about:'about',hire:'hire'};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
+  if(cs.classList.contains('on')){history.replaceState(null,'',' ');showCase()}
+  document.getElementById(ids[a.dataset.go]).scrollIntoView({behavior:'smooth'})});
+
+// ===== BEFORE / AFTER =====
+const ba=document.getElementById('ba'),rg=ba.querySelector('input');
+rg.oninput=()=>ba.style.setProperty('--x',rg.value+'%');
+
+// ===== HIRE FORM =====
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const msg=`Hi Aman, I'm ${v('fn')}${v('fc')?' from '+v('fc'):''}. (${v('fr')}) ${v('fm')}`;
+  document.getElementById('wa').href='https://wa.me/917065972510?text='+encodeURIComponent(msg);
+  document.getElementById('sent').classList.add('on');e.target.style.display='none'};
+document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText('amankumarsunpath@gmail.com');e.target.textContent='Copied ✓'}catch{e.target.textContent='amankumarsunpath@gmail.com'}};
+
+// ===== REVEAL + CURSOR =====
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cur=document.getElementById('cur');
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mouseenter',()=>{cur.textContent=c.querySelector('.badge')?'play':'view';cur.classList.add('on')});c.addEventListener('mouseleave',()=>cur.classList.remove('on'))});
+}
+</script>
+</body>
+</html>
