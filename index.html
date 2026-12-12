@@ -239,7 +239,13 @@ footer{padding:150px 8px 90px}
 .fc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px}
 @media(max-width:600px){.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fc a,.fc span{display:block;overflow-wrap:anywhere;color:var(--mute);padding:2px 0}.fc a:hover{color:var(--acc)}
-.big{font-weight:500;font-size:clamp(56px,15.5vw,250px);letter-spacing:-.06em;line-height:1.05;padding-bottom:.04em;color:var(--acc);margin-top:90px;white-space:nowrap;overflow:hidden}
+.big{font-weight:500;font-size:clamp(52px,14.2vw,240px);letter-spacing:-.06em;line-height:1.1;padding-bottom:.14em;margin-top:90px;white-space:nowrap;overflow:hidden;color:var(--acc);cursor:default;
+ background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.95),rgba(255,255,255,0) 9vw),linear-gradient(90deg,#2a3bff,#ff6a1a,#ff7ad9,#5b2a8a,#0f3b2e,#e8c46a,#1b4dff,#2a3bff,#ff6a1a,#ff7ad9,#5b2a8a,#0f3b2e,#e8c46a,#1b4dff,#2a3bff);
+ background-size:100% 100%,300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 14s linear infinite;
+ opacity:0;transform:translateY(30%);letter-spacing:.02em;transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,.7,.2,1),letter-spacing 1.6s cubic-bezier(.2,.7,.2,1)}
+.big.in{opacity:1;transform:none;letter-spacing:-.06em}
+.paused .big{animation-play-state:paused}
+@keyframes flow{to{background-position:0 0,-150% 0}}
 </style>
 <footer>
   <div class="fc">
@@ -410,6 +416,13 @@ document.getElementById('f').onsubmit=e=>{e.preventDefault();
   document.getElementById('wa').href='https://wa.me/917065972510?text='+encodeURIComponent(msg);
   document.getElementById('sent').classList.add('on');e.target.style.display='none'};
 document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText('amankumarsunpath@gmail.com');e.target.textContent='Copied ✓'}catch{e.target.textContent='amankumarsunpath@gmail.com'}};
+
+// ===== FOOTER WORDMARK: reveal + spotlight =====
+const bg=document.querySelector('.big');
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){bg.classList.add('in');o.disconnect()}},{threshold:.3}).observe(bg);
+bg.addEventListener('pointermove',e=>{const r=bg.getBoundingClientRect();bg.style.setProperty('--mx',(e.clientX-r.left)+'px');bg.style.setProperty('--my',(e.clientY-r.top)+'px')});
+bg.addEventListener('pointerleave',()=>{bg.style.setProperty('--mx','-20%')});
+bg.style.setProperty('--mx','-20%');
 
 // ===== REVEAL + CURSOR =====
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
