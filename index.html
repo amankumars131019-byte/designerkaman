@@ -47,11 +47,14 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:900px}
 .wall{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .tile{position:absolute;border-radius:6px;overflow:hidden;backface-visibility:hidden}
-.hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);font-size:13px;white-space:nowrap}
+.hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);font-size:13px;white-space:nowrap;background:var(--bg);padding:4px 10px;border-radius:99px}
+.hc{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.hc a{pointer-events:auto}
+.big3{height:64px;padding:0 54px;font-size:18px;box-shadow:0 0 0 10px rgba(236,235,231,.55),0 18px 50px rgba(42,59,255,.45)}
 .pause{position:fixed;left:14px;bottom:14px;z-index:40}
 </style>
 <section id="top" aria-label="Project wall">
-  <div class="stage" id="stage"><div class="wall" id="wall"></div><div class="hint mute" id="hint">Move to look around, scroll to open</div></div>
+  <div class="stage" id="stage"><div class="wall" id="wall"></div><div class="hc"><a class="cta big3" href="#" data-go="hire">Hire me</a></div><div class="hint mute" id="hint">Move to look around, scroll to open</div></div>
 </section>
 <button class="pill pause" id="pause" aria-pressed="false">❚❚ Pause motion</button>
 
@@ -303,15 +306,18 @@ const art=(p,size)=>p.img?`<div class="a" style="background:#000 url('${p.img}')
 
 // ===== 3D WALL =====
 const wall=document.getElementById('wall'),stage=document.getElementById('stage');
-const mob=innerWidth<700,R=mob?560:1050,cols=mob?7:15,rows=mob?4:5,span=mob?90:150,tw=mob?140:205;
+const mob=innerWidth<700,W=innerWidth,H=innerHeight;
+const R=mob?560:Math.max(1050,W*.62),tw=mob?140:Math.max(205,W*.11);
+const span=mob?110:200,cols=mob?9:Math.round(span/((tw+12)/R*57.3));
+const rows=Math.ceil((H*1.9)/(tw*1.02))+1;
 let h='';
 for(let c=0;c<cols;c++){
-  const a=-span/2+c*span/(cols-1);let y=(mob?-330:-620)+(c%3)*70;
+  const a=-span/2+c*span/(cols-1);let y=-(H*.95)-(c%3)*60;
   for(let r=0;r<rows;r++){
     const p=P[(c*5+r*7)%P.length],ht=tw*[1.3,.8,1.05,.72,1.2][(c+r)%5];
-    const op=Math.abs(a)>span*.38||(c*3+r)%7==0?.45:1;
-    h+=`<div class="tile" style="width:${tw}px;height:${ht}px;opacity:${op};transform:rotateY(${a}deg) translateZ(${-R}px) translate(-50%,${y}px)"><div class="art" style="position:absolute;inset:0">${art(p,mob?'32px':'46px')}</div></div>`;
-    y+=ht+14;
+    const op=Math.abs(a)>span*.4||(c*3+r)%7==0?.5:1;
+    h+=`<div class="tile" style="width:${tw}px;height:${ht}px;opacity:${op};transform:rotateY(${a}deg) translateZ(${-R}px) translate(-50%,${y}px)"><div class="art" style="position:absolute;inset:0">${art(p,mob?'32px':Math.round(tw*.22)+'px')}</div></div>`;
+    y+=ht+12;
   }
 }
 wall.innerHTML=h;
