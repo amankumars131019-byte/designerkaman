@@ -97,7 +97,7 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
       <div class="rv"><b data-n="3" data-s="">0</b><span class="mute">studios &amp; companies</span></div>
       <div class="rv"><b data-n="2" data-s="×">0</b><span class="mute">Employee of the Month</span></div>
     </div>
-    <div class="note mute">Project visuals and reels are placeholders until real work is added.</div>
+    <div class="note mute">Project images are being added.</div>
   </div>
 </section>
 
@@ -115,9 +115,10 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 
 <style>
 #work{padding:120px 6px 0}
-.mas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:start}
+.mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;row-gap:26px;align-items:start}
+@media(max-width:1000px){.mas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .col{display:grid;gap:22px}
-@media(max-width:700px){.mas{grid-template-columns:minmax(0,1fr)}}
+
 .card{display:block;cursor:none}
 .art{border-radius:6px;overflow:hidden;position:relative;background:var(--card)}
 .art>.a{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -178,7 +179,17 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;row-gap:22px}
 @media(max-width:700px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section id="more" aria-label="More work"><h2 class="h" style="padding-left:2px">More work</h2><div class="g3" id="g3"></div></section>
+<style>
+.sys{display:grid;gap:56px}
+.sy .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+.sy .hd b{font-weight:500;font-size:clamp(20px,2vw,26px);letter-spacing:-.03em}
+.sy .row6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sy .row6 div{aspect-ratio:4/5;border-radius:8px;overflow:hidden;position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sy .row6 div:hover{transform:translateY(-4px)}
+.sy .row6 span{position:absolute;left:8px;bottom:8px;font-size:12px;background:rgba(255,255,255,.85);color:#111;border-radius:99px;padding:2px 8px}
+@media(max-width:800px){.sy .row6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="more" aria-label="Brand systems"><h2 class="h" style="padding-left:2px">Brand systems — one template, a whole range</h2><div class="sys" id="sys"></div></section>
 
 <style>
 .band{margin:150px 6px 0;border-radius:18px;background:radial-gradient(70% 90% at 85% 10%,#5c6bff,#2a3bff 50%,#16208f);color:#fff;padding:clamp(48px,8vw,110px) clamp(18px,5vw,70px);text-align:center;position:relative;overflow:hidden}
@@ -410,26 +421,32 @@ footer{padding:150px 8px 90px}
 <script>
 {
 // ===== PROJECTS (placeholder art). To add real work: set img:'images/x.jpg' and video:'reels/x.mp4' =====
+// ===== WORK: drop real files into /work with these exact names =====
+const D='radial-gradient(90% 80% at 70% 25%,#3a3a3a,#0c0c0c)';
 const P=[
- {n:'ManMachineWorks',d:'Brand films, reels + social for 6+ brands',t:'2024–now',w:'MMW',bg:'radial-gradient(120% 90% at 70% 20%,#3a3a3a,#0d0d0d)',fg:'#e9e9e9',acc:'#ff6a1a',v:1},
- {n:'Exppress Car Wash',d:'Franchise kit, hoardings, storefronts',t:'2025',w:'EXPPRESS',bg:'linear-gradient(160deg,#ff6a1a,#c63d00)',fg:'#fff',acc:'#111'},
- {n:'Maxshine India',d:'Product reels + motion',t:'2025',w:'shine',bg:'radial-gradient(90% 70% at 30% 30%,#e8c46a,#5a3d0c 70%,#1a1206)',fg:'#fff4d6',acc:'#fff',v:1},
- {n:'JK Lakshmi Cement',d:'Campaign creatives',t:'2024',w:'STRONG',bg:'linear-gradient(180deg,#c9c7c2,#8e8b85)',fg:'#2a2826',acc:'#d22d26'},
- {n:'AI Videos',d:'Product visualisation + AI ad films',t:'2025',w:'ai',bg:'radial-gradient(70% 60% at 60% 45%,#ff7ad9,#5b2a8a 55%,#120a24)',fg:'#fff',acc:'#7af0ff',v:1},
- {n:'The Detailing Habitat',d:'Brand + motion invite',t:'2026',w:'Habitat',bg:'linear-gradient(150deg,#0f3b2e,#06150f)',fg:'#d9c08a',acc:'#d9c08a',v:1},
- {n:'TDM',d:'Social creatives',t:'2024',w:'TDM',bg:'linear-gradient(135deg,#ffe3c9,#ffb38a)',fg:'#3b1d0a',acc:'#3b1d0a'},
- {n:'Continuum',d:'Magazine pages + retouch',t:'2020–22',w:'Issue 07',bg:'#f1eee8',fg:'#111',acc:'#111'},
- {n:'Mafra India',d:'Product creatives',t:'2025',w:'MAFRA',bg:'linear-gradient(200deg,#1b4dff,#0a1f66)',fg:'#fff',acc:'#ffd400'},
- {n:'YouTube thumbnails',d:'Click-through design',t:'2025',w:'WOW?',bg:'linear-gradient(135deg,#ffd400,#ff3d3d)',fg:'#111',acc:'#fff'},
- {n:'Brand identity',d:'Logo design + visual identity',t:'2023',w:'logo',bg:'linear-gradient(170deg,#f6f6f6,#dcdcdc)',fg:'#111',acc:'#2a3bff'},
- {n:'AI video projects',d:'Storyboards + generated ads',t:'2025',w:'scene 01',bg:'radial-gradient(80% 60% at 50% 0%,#5a6b7a,#0b0f14)',fg:'#e8f1ff',acc:'#ffb000',v:1},
- {n:'Social media posts',d:'Always-on brand content',t:'2025',w:'post',bg:'linear-gradient(135deg,#d7f5e4,#7fd6a6)',fg:'#0b3a22',acc:'#0b3a22'},
- {n:'Shoppe designs',d:'Retail + storefront visuals',t:'2024',w:'shop',bg:'linear-gradient(160deg,#ffd6e7,#ff8fb8)',fg:'#4a0b25',acc:'#4a0b25'},
+ {n:'Fireball India',d:'Butterfly ceramic coating, product hero',t:'Product visual',img:'work/fireball-butterfly.jpg',w:'Butterfly',bg:'radial-gradient(80% 70% at 50% 50%,#d9a441,#5a3d0c 70%,#160f04)',fg:'#fff3d6',acc:'#fff'},
+ {n:'Menzerna India',d:'Heavy Cut Compound 1000',t:'Product poster',img:'work/menzerna-heavy-cut.jpg',w:'1000',bg:'linear-gradient(160deg,#e3262b,#7a0d10)',fg:'#fff',acc:'#fff'},
+ {n:'The Detailing Mafia',d:'"Your car was made to be admired"',t:'Brand campaign',img:'work/tdm-admired.jpg',w:'Admired.',bg:'radial-gradient(80% 70% at 50% 40%,#5a1416,#0b0b0b)',fg:'#fff',acc:'#e3262b'},
+ {n:'WhiteBunnie',d:'"We don\'t buy attention"',t:'Agency campaign',img:'work/whitebunnie-attention.jpg',w:'Attention.',bg:'linear-gradient(180deg,#f1ede6,#cfc6b8)',fg:'#4a2a12',acc:'#8a1c12'},
+ {n:'The Detailing Mafia',d:'"The State vs Your Car" case file',t:'Concept post',img:'work/tdm-state-vs-car.jpg',w:'Charged.',bg:'linear-gradient(170deg,#d9c7a3,#8f7a55)',fg:'#5a1010',acc:'#5a1010'},
+ {n:'ManMachineWorks',d:'Pressure washer, AI concept visual',t:'AI visual',img:'work/mmw-polar-bear.jpg',w:'200 bar',bg:'linear-gradient(180deg,#e9edf1,#b9c3cc)',fg:'#10233a',acc:'#1a56ff'},
+ {n:'Fireball India',d:'Devil\'s Blood, under the glass',t:'Product visual',img:'work/fireball-devils-blood.jpg',w:'Devil\'s Blood',bg:'radial-gradient(80% 70% at 40% 40%,#5a3a1a,#0d0a07)',fg:'#f3e2c4',acc:'#c01e1e'},
+ {n:'Ruse',d:'"Sunday uniform", pet apparel',t:'Social content',img:'work/ruse-sunday.jpg',w:'Sunday',bg:'linear-gradient(170deg,#efe6da,#c9b49a)',fg:'#3a2a1a',acc:'#e8a33a'},
+ {n:'The Detailing Mafia',d:'Studio launch, Mohali',t:'Launch post',img:'work/tdm-mohali.jpg',w:'Mohali',bg:'radial-gradient(80% 70% at 50% 60%,#3a1a14,#080808)',fg:'#ff3b30',acc:'#ff3b30'},
+ {n:'MN Brow Lash (US)',d:'Christmas gift card special',t:'Seasonal offer',img:'work/mnbrowlash-christmas.jpg',w:'Gift',bg:'linear-gradient(170deg,#fbf3e6,#e2c79a)',fg:'#8a1c12',acc:'#c99a3a'},
+ {n:'WhiteBunnie',d:'Dreambox SEO growth story',t:'Case carousel',img:'work/whitebunnie-dreambox.jpg',w:'139',bg:'radial-gradient(80% 80% at 50% 20%,#0f4a6e,#04121f)',fg:'#7fe0ff',acc:'#3ccf6e'},
+ {n:'JK Lakshmi Cement',d:'Fortune 500 feature',t:'Corporate post',img:'work/jklakshmi-fortune.jpg',w:'500',bg:'linear-gradient(180deg,#f2f2f2,#cfcfcf)',fg:'#c8102e',acc:'#ffcc00'},
 ];
-const art=(p,size)=>p.img?`<div class="a" style="background:#000 url('${p.img}') center/cover"></div>`:`<div class="a" style="background:${p.bg}">
- <div style="position:absolute;width:46%;aspect-ratio:1;border-radius:50%;right:-8%;top:-10%;background:${p.acc};opacity:.18"></div>
- <div style="position:absolute;left:7%;bottom:8%;right:7%;color:${p.fg};font-weight:500;letter-spacing:-.05em;line-height:.9;font-size:${size};white-space:nowrap;overflow:hidden">${p.w}</div>
- <div style="position:absolute;left:7%;top:7%;width:22px;height:3px;background:${p.acc}"></div></div>`;
+// Brand systems: 6 posts from one template each
+const SYS=[
+ {n:'Menzerna India',d:'One product-launch system across the full polishing range',k:'menzerna',items:['Power Lock','Super Finish 3800','Cut Force Pro','One Step 3in1','AS 30','Heavy Cut 1000'],bg:'linear-gradient(160deg,#ffffff,#f1d7d7)',fg:'#c8102e'},
+ {n:'Fireball India',d:'Ceramic coating range, one look for every SKU',k:'fireball',items:['Wizard Graphene','Nano Coat V3','Glass Shield Pro','Devil\'s Blood','Butterfly','Ceramic vs PPF'],bg:'linear-gradient(160deg,#ffffff,#f3dada)',fg:'#b3121b'},
+ {n:'ManMachineWorks',d:'Machinery catalogue posts for car-wash owners',k:'mmw',items:['HRC Pro','AR 680K','Steam Poseidon','Nano Steam YTV','Steam Jet Wash','AR 680'],bg:'linear-gradient(160deg,#ffffff,#d9e4ff)',fg:'#1a3fd6'}
+];
+const art=(p,size)=>`<div class="a" style="background:${p.bg}">
+ <div style="position:absolute;left:7%;bottom:8%;right:7%;color:${p.fg};font-weight:500;letter-spacing:-.05em;line-height:.9;font-size:${size};white-space:nowrap;overflow:hidden">${p.w||''}</div>
+ <div style="position:absolute;left:7%;top:7%;width:22px;height:3px;background:${p.acc||p.fg}"></div>
+ ${p.img?`<img src="${p.img}" alt="${p.n} — ${p.d}" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:''}</div>`;
 
 // ===== 3D WALL =====
 const wall=document.getElementById('wall'),stage=document.getElementById('stage');
@@ -469,47 +486,48 @@ const setP=v=>{paused=v;try{v?bgv.pause():bgv.play().catch(()=>{})}catch(e){};do
 pb.onclick=()=>setP(!paused);setP(paused);
 
 // ===== MARQUEE =====
-const C=[['ManMachineWorks','6+ brands led'],['Exppress Car Wash','Franchise branding'],['Maxshine India','Reels + social'],['Mafra India','Product creatives'],['JK Lakshmi Cement','Campaign'],['TDM','Creatives'],['WhiteBunnie','Agency, 2 years'],['Continuum','Editorial design'],['The Detailing Habitat','Brand + invite film']];
+const C=[['ManMachineWorks','6+ brands led'],['Menzerna India','Product launches'],['Fireball India','Ceramic range'],['The Detailing Mafia','Campaigns'],['Exppress Car Wash','Franchise branding'],['JK Lakshmi Cement','Corporate social'],['WhiteBunnie','Agency, 2 years'],['MN Brow Lash (US)','Beauty academy'],['Ruse','Pet apparel'],['Continuum','Editorial design']];
 const lg=C.map(([n,s])=>`<div class="lg"><i></i><b>${n}</b><span>${s}</span></div>`).join('');
 document.getElementById('track').innerHTML=lg+lg;
 
 // ===== WORK GRIDS (v = has reel: plays on hover) =====
 const card=(p,ar,sz,href)=>`<a class="card rv" href="${href||'#'}"><div class="art" style="aspect-ratio:${ar}">${art(p,sz)}${p.video?`<video src="${p.video}" muted loop playsinline preload="none"></video>`:p.v?'<div class="reel"></div>':''}${p.v||p.video?'<span class="badge">▶ reel</span>':''}</div><div class="cap"><div>${p.n}<div class="mute">${p.d}</div></div><div class="mute">${p.t}</div></div></a>`;
 const big='clamp(46px,8vw,124px)';
-document.getElementById('mas').innerHTML=`<div class="col">${[[0,'4/5'],[3,'4/3'],[5,'1/1'],[7,'4/3']].map(([i,a])=>card(P[i],a,big)).join('')}</div><div class="col">${[[1,'4/3'],[4,'4/5'],[2,'4/3'],[6,'1/1']].map(([i,a])=>card(P[i],a,big)).join('')}</div>`;
-document.getElementById('g3').innerHTML=[8,9,10,11,12,13].map(i=>card(P[i],'4/3','clamp(34px,6vw,90px)')).join('');
+document.getElementById('mas').innerHTML=P.map(p=>card(p,'4/5','clamp(40px,5vw,80px)')).join('');
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+document.getElementById('sys').innerHTML=SYS.map(g=>`<div class="sy rv"><div class="hd"><b>${g.n}</b><span class="mute">${g.d}</span></div><div class="row6">${g.items.map(t=>`<div>${art({n:g.n,d:t,w:'',bg:g.bg,fg:g.fg,img:'work/'+g.k+'-'+slug(t)+'.jpg'},'10px')}<span>${t}</span></div>`).join('')}</div></div>`).join('');
 document.querySelectorAll('.card video').forEach(v=>{const c=v.closest('.card');c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause())});
 
 // ===== CASE STUDIES (facts from resume + Behance) =====
 const CS={
- 'case-mmw':{p:0,t:'ManMachineWorks Group',s:'Visual storytelling for 6+ automotive care brands',role:'Senior Graphic Designer & Video Editor',yr:'May 2024 – now',tools:'Photoshop, Illustrator, Premiere, After Effects, Veo 3',
+ 'case-mmw':{p:5,t:'ManMachineWorks Group',s:'Visual storytelling for 6+ automotive care brands',role:'Senior Graphic Designer & Video Editor',yr:'May 2024 – now',tools:'Photoshop, Illustrator, Premiere, After Effects, Veo 3',
   ch:'One design lead for six-plus brands (Exppress Car Wash, Maxshine India, Mafra India and more), across B2B and B2C, with every brand needing its own voice and steady monthly output.',
   pr:['Brand-by-brand content systems for Instagram, Facebook and YouTube','Cinematic edits for promos, events, exhibitions and product showcases','Assisted shoots, then trim, colour grade, transitions and kinetic type','AI in the pipeline: ChatGPT for prompts, Leonardo for backgrounds, Veo 3 for video'],
   out:['Posts, reels, motion graphics, thumbnails, banners, animated stories','Monthly campaign and launch ideas with marketing and strategy','Junior designers mentored on using AI creatively','Employee of the Month for creative excellence']},
- 'case-exppress':{p:1,t:'Exppress Car Wash franchise kit',s:'One brand, applied to franchise stores across India',role:'Brand & print design',yr:'2024 – now',tools:'Illustrator, CorelDRAW, Photoshop',
+ 'case-exppress':{p:{n:'Exppress Car Wash',d:'Franchise kit',w:'EXPPRESS',img:'work/exppress-franchise.jpg',bg:'linear-gradient(160deg,#ffd400,#e0a800)',fg:'#111',acc:'#111'},t:'Exppress Car Wash franchise kit',s:'One brand, applied to franchise stores across India',role:'Brand & print design',yr:'2024 – now',tools:'Illustrator, CorelDRAW, Photoshop',
   ch:'Every new franchise store needs the full brand system on day one, built to print at every size from business cards to hoardings.',
   pr:['A master template set for every format','Print-ready files with correct bleed, colour and resolution','Storefront mock-ups for approvals before production'],
   out:['Stationery kits','Hoardings, flexes and standees','Brochures','Storefront visuals']},
- 'case-ai':{p:4,t:'AI video & product visualisation',s:'Ad films made with AI, from storyboard to final cut',role:'AI video creator & editor',yr:'2025 – now',tools:'ChatGPT, Midjourney, Leonardo, Veo 3, Runway, Premiere',
+ 'case-ai':{p:0,t:'AI video & product visualisation',s:'Ad films made with AI, from storyboard to final cut',role:'AI video creator & editor',yr:'2025 – now',tools:'ChatGPT, Midjourney, Leonardo, Veo 3, Runway, Premiere',
   ch:'Brands want ad-quality product films without a full shoot every time, made fast enough for social calendars.',
   pr:['Storyboard and shot list first, then a prompt for every scene','Generate in Midjourney or Leonardo, animate in Veo 3 or Runway','Edit, sound design, grade and captions in Premiere'],
   out:['AI product visualisation films','Storyboarded AI advertising concepts','Google Certified Prompt Engineer badge']}
 };
 const keys=Object.keys(CS);
-document.getElementById('cs').innerHTML=keys.map(k=>{const c=CS[k];return card({...P[c.p],n:c.t,d:c.s,t:'Case study'},'4/3','clamp(40px,6vw,90px)','#'+k)}).join('');
+document.getElementById('cs').innerHTML=keys.map(k=>{const c=CS[k];return card({...(typeof c.p=='object'?c.p:P[c.p]),n:c.t,d:c.s,t:'Case study'},'4/3','clamp(40px,6vw,90px)','#'+k)}).join('');
 const cs=document.getElementById('case'),cin=document.getElementById('cin');
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const showCase=()=>{
   const k=location.hash.slice(1),c=CS[k];
   if(!c){cs.classList.remove('on');document.body.style.overflow='';return}
-  const p=P[c.p],nk=keys[(keys.indexOf(k)+1)%keys.length];
+  const p=typeof c.p=='object'?c.p:P[c.p],nk=keys[(keys.indexOf(k)+1)%keys.length];
   cin.innerHTML=`<div class="mute">Case study</div><h1>${c.t}</h1><div class="mute" style="margin-top:8px">${c.s}</div>
    <div class="hero">${art(p,'clamp(60px,12vw,160px)')}</div>
    <div class="meta"><div><div class="mute">Role</div>${c.role}</div><div><div class="mute">When</div>${c.yr}</div><div><div class="mute">Tools</div>${c.tools}</div></div>
    <div class="blk" style="margin-top:30px"><div class="mute">The challenge</div><div>${c.ch}</div></div>
    <div class="blk"><div class="mute">The process</div><div>${li(c.pr)}</div></div>
    <div class="blk"><div class="mute">What shipped</div><div>${li(c.out)}</div></div>
-   <div class="blk"><div class="mute">Gallery</div><div class="gal">${[0,1,2,3].map(i=>`<div>${art({...p,w:''},'10px')}</div>`).join('')}</div></div>
+   <div class="blk"><div class="mute">Gallery</div><div class="gal">${[1,2,3,4].map(i=>`<div>${art({...p,w:'',img:p.img.replace('.jpg','-'+i+'.jpg')},'10px')}</div>`).join('')}</div></div>
    <a class="nx" href="#${nk}"><span>Next: ${CS[nk].t}</span><span>→</span></a>`;
   cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden';
 };
