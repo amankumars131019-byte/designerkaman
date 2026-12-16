@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Designerkaman</title>
-<meta name="claude:search" content="A minimal, image-first portfolio website for a creative lead in brand, social, motion and AI video. Visitors look around a 3D curved wall of project tiles, scroll a client marquee, hover work cards that play reels, drag a before/after AI workflow slider, open case study pages and send a hire request. Stone-grey studio look with small Inter type and ultramarine blue buttons.">
+<meta name="claude:search" content="A minimal, image-first portfolio website for a creative lead in brand, social, motion and AI video. Visitors look around a 3D curved wall of project tiles, scroll a client marquee, hover work cards that play reels, watch a 40-second intro video, open case study pages and send a hire request. Stone-grey studio look with small Inter type and ultramarine blue buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
   <div class="r">
     <a class="pill" href="#" data-go="work">work</a>
     <a class="pill" href="#" data-go="cases">case studies</a>
-    <a class="pill" href="#" data-go="ai">ai workflow</a>
+    <a class="pill" href="#" data-go="ai">intro</a>
     <a class="pill" href="#" data-go="about">about</a>
     <a class="pill" href="Aman-Kumar-Resume.pdf" download="Aman-Kumar-Resume.pdf" target="_blank" rel="noopener">resume ↓</a>
     <a class="pill dark" href="#" data-go="hire">hire me</a>
@@ -137,25 +137,24 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 
 <style>
 #ai .wrap{max-width:1100px;margin:0 auto}
-.ba{position:relative;aspect-ratio:16/8;border-radius:6px;overflow:hidden;user-select:none;touch-action:pan-y}
-.ba .s{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;font-size:13px}
-.ba .before{background:repeating-linear-gradient(0deg,#b9b7b2 0 1px,#cfcdc8 1px 22px),#cfcdc8;color:#444;filter:grayscale(1)}
-.ba .before::after{content:"Prompt: car on wet street, neon reflections, slow dolly-in, 35mm, night";position:absolute;left:14px;top:14px;right:40%;font:13px/1.5 Inter,sans-serif;color:#333;background:#e9e8e4;padding:10px 12px;border-radius:6px}
-.ba .after{background:radial-gradient(60% 70% at 70% 60%,#ff7ad9,#5b2a8a 50%,#0b0718);color:#fff;clip-path:inset(0 0 0 var(--x,50%))}
-.ba .after::before{content:"";position:absolute;left:52%;right:8%;bottom:20%;height:22%;border-radius:40% 40% 12% 12%;background:linear-gradient(#151520,#050508);box-shadow:0 18px 40px rgba(122,240,255,.35)}
-.ba .after .s{justify-content:flex-end}
-.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
-.ba .bar::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:14px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b0d24;box-shadow:0 30px 80px rgba(20,30,120,.25)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid .pl{position:absolute;inset:0;display:grid;place-items:end start;padding:22px;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45));cursor:pointer;color:#fff;font:500 16px Inter,sans-serif;transition:opacity .3s}
+.vid .pl span{display:inline-flex;align-items:center;gap:12px;background:var(--btn);padding:16px 26px 16px 20px;border-radius:99px;box-shadow:0 12px 40px rgba(42,59,255,.5);transition:transform .25s}
+.vid .pl:hover span{transform:scale(1.05)}
+.vid .pl i{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--btn);display:grid;place-items:center;font-style:normal;font-size:14px;padding-left:3px}
+.vid.on .pl{opacity:0;pointer-events:none}
+.vid .lab{position:absolute;left:16px;top:16px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff;font-size:13px;padding:5px 12px;border-radius:99px}
+.vid.on .lab{display:none}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px}
 .steps div{background:var(--card);border-radius:6px;padding:14px 12px}
 .steps b{display:block;font-weight:500;color:var(--acc);margin-bottom:4px}
-@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ba{aspect-ratio:4/3}.ba .before::after{right:14px}}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="ai" class="sec" aria-label="AI workflow">
   <div class="wrap">
-    <h2 class="h">AI workflow — drag to compare</h2>
-    <div class="ba" id="ba"><div class="s before">Prompt + storyboard</div><div class="s after"><div class="s">Final AI film frame</div></div><div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <h2 class="h">Meet Aman — a 40-second intro, edited by me with AI</h2>
+    <div class="vid" id="vid"><video id="iv" src="intro.mp4" poster="intro-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="lab">● Muted preview</span><button class="pl" id="ivp" type="button" aria-label="Play intro with sound"><span><i>▶</i>Watch with sound</span></button></div>
     <div class="steps">
       <div><b>Brief</b><span class="mute">Campaign goal, audience, platform</span></div>
       <div><b>Storyboard</b><span class="mute">Scenes, hooks, shot list</span></div>
@@ -338,7 +337,7 @@ footer{padding:150px 8px 90px}
 </style>
 <footer>
   <div class="fc">
-    <div><span style="color:var(--ink)">designerkaman</span><a href="#" data-go="work">work</a><a href="#" data-go="cases">case studies</a><a href="#" data-go="ai">ai workflow</a><a href="#" data-go="about">about</a></div>
+    <div><span style="color:var(--ink)">designerkaman</span><a href="#" data-go="work">work</a><a href="#" data-go="cases">case studies</a><a href="#" data-go="ai">intro</a><a href="#" data-go="about">about</a></div>
     <div><span>social</span><a href="https://www.behance.net/amankumargraphics" target="_blank" rel="noopener">behance</a><a href="#" data-go="hire">linkedin</a><a href="#" data-go="hire">instagram @designerkaman</a><a href="Aman-Kumar-Resume.pdf" download="Aman-Kumar-Resume.pdf" target="_blank" rel="noopener">resume (pdf)</a></div>
     <div class="em"><span>email</span><span>amankumarsunpath@gmail.com</span></div>
     <div><span>based in</span><span>Ghaziabad, Delhi NCR</span><span>open to remote</span></div>
@@ -397,8 +396,6 @@ footer{padding:150px 8px 90px}
  .cap>div:last-child{font-size:13px}
  .g3{grid-template-columns:minmax(0,1fr);row-gap:28px}
  .cs{row-gap:28px}
- .ba{aspect-ratio:4/5}
- .ba .before::after{right:14px;font-size:13px}
  .band{margin:84px 12px 0;padding:56px 18px 18px;border-radius:16px}
  .band q{font-size:30px}
  .bdg{margin-top:32px}
@@ -566,8 +563,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!
   document.getElementById(ids[a.dataset.go]).scrollIntoView({behavior:'smooth'})});
 
 // ===== BEFORE / AFTER =====
-const ba=document.getElementById('ba'),rg=ba.querySelector('input');
-rg.oninput=()=>ba.style.setProperty('--x',rg.value+'%');
+const vd=document.getElementById('vid'),iv=document.getElementById('iv');
+document.getElementById('ivp').onclick=()=>{iv.muted=false;iv.loop=false;iv.currentTime=0;iv.controls=true;vd.classList.add('on');iv.play().catch(()=>{})};
+iv.addEventListener('ended',()=>{iv.muted=true;iv.loop=true;iv.controls=false;vd.classList.remove('on');iv.play().catch(()=>{})});
+new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!iv.muted)iv.pause()}),{threshold:.2}).observe(vd);
 
 // ===== HIRE FORM =====
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
