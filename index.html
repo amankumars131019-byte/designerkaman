@@ -87,7 +87,7 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 </style>
 <section class="intro">
   <div>
-    <div class="who rv"><span class="ph">AK</span><span>Aman Kumar</span><i></i><span class="mute">Available</span></div>
+    <div class="who rv"><span class="ph" style="background:url(work/aman-avatar.webp) center/cover"></span><span>Aman Kumar</span><i></i><span class="mute">Available</span></div>
     <h1 class="rv">Creative lead for brand, social &amp; motion. <span>Powered by AI.</span></h1>
     <p class="mute rv">6+ years of design and video. Right now I lead creative for 6+ automotive care brands at ManMachineWorks: reels, franchise branding, campaigns and AI video.</p>
     <div class="b rv"><a class="cta" href="#" data-go="hire">Hire me</a><a class="cta ghost" href="#" data-go="cases">See case studies <span class="ar">→</span></a><a class="cta ghost" href="Aman-Kumar-Resume.pdf" download="Aman-Kumar-Resume.pdf" target="_blank" rel="noopener">Download resume <span class="ar">↓</span></a></div>
@@ -238,8 +238,10 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 <style>
 #about{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
 @media(max-width:820px){#about{grid-template-columns:minmax(0,1fr)}}
-.pc{position:sticky;top:70px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:radial-gradient(80% 60% at 70% 20%,#5c6bff,#2a3bff 45%,#121a7a);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
-@media(max-width:820px){.pc{position:relative;top:0;aspect-ratio:5/4}}
+.pc{position:sticky;top:70px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#1a1208 url(work/aman-portrait.webp) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+@media(max-width:820px){.pc{position:relative;top:0;aspect-ratio:4/5}}
+.pc::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(10,12,40,.85));pointer-events:none}
+.pc>*{position:relative}
 .pc .ini{position:absolute;right:-4%;bottom:14%;font-weight:500;font-size:clamp(120px,18vw,240px);letter-spacing:-.07em;line-height:.8;opacity:.16}
 .pc .tg{display:flex;gap:6px;flex-wrap:wrap}.pc .tg span{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:99px;padding:4px 10px;font-size:13px}
 .pc .nm{position:relative;font-weight:500;font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;line-height:1.05}
@@ -268,8 +270,8 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 <section class="sec" style="padding-top:110px"><div id="about">
   <div class="pc rv">
     <div class="tg"><span>● Available</span><span>Ghaziabad, Delhi NCR</span></div>
-    <div class="ini">AK</div>
-    <div class="nm">Aman Kumar<small>Creative Lead · Brand, Social &amp; Motion<br>Portrait photo goes here</small></div>
+    
+    <div class="nm">Aman Kumar<small>Creative Lead · Brand, Social &amp; Motion</small></div>
   </div>
   <div>
     <h2 class="h">About</h2>
