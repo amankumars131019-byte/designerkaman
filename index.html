@@ -139,7 +139,7 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 #ai .wrap{max-width:1100px;margin:0 auto}
 .vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b0d24;box-shadow:0 30px 80px rgba(20,30,120,.25)}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.vid .pl{position:absolute;inset:0;display:grid;place-items:end start;padding:22px;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45));cursor:pointer;color:#fff;font:500 16px Inter,sans-serif;transition:opacity .3s}
+.vid .pl{position:absolute;inset:0;display:grid;place-items:center;padding:22px;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.45));cursor:pointer;color:#fff;font:500 16px Inter,sans-serif;transition:opacity .3s}
 .vid .pl span{display:inline-flex;align-items:center;gap:12px;background:var(--btn);padding:16px 26px 16px 20px;border-radius:99px;box-shadow:0 12px 40px rgba(42,59,255,.5);transition:transform .25s}
 .vid .pl:hover span{transform:scale(1.05)}
 .vid .pl i{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--btn);display:grid;place-items:center;font-style:normal;font-size:14px;padding-left:3px}
@@ -154,7 +154,7 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 <section id="ai" class="sec" aria-label="AI workflow">
   <div class="wrap">
     <h2 class="h">Meet Aman — a 40-second intro, made and edited by me with AI</h2>
-    <div class="vid" id="vid"><video id="iv" src="intro.mp4" poster="intro-poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="lab">● Muted preview</span><button class="pl" id="ivp" type="button" aria-label="Play intro with sound"><span><i>▶</i>Watch with sound</span></button></div>
+    <div class="vid" id="vid"><video id="iv" src="intro.mp4" poster="intro-poster.jpg" playsinline preload="none"></video><button class="pl" id="ivp" type="button" aria-label="Play intro with sound"><span><i>▶</i>Play intro · 43s</span></button></div>
     <div class="steps">
       <div><b>Brief</b><span class="mute">Campaign goal, audience, platform</span></div>
       <div><b>Storyboard</b><span class="mute">Scenes, hooks, shot list</span></div>
@@ -564,9 +564,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!
 
 // ===== BEFORE / AFTER =====
 const vd=document.getElementById('vid'),iv=document.getElementById('iv');
-document.getElementById('ivp').onclick=()=>{iv.muted=false;iv.loop=false;iv.currentTime=0;iv.controls=true;vd.classList.add('on');iv.play().catch(()=>{})};
-iv.addEventListener('ended',()=>{iv.muted=true;iv.loop=true;iv.controls=false;vd.classList.remove('on');iv.play().catch(()=>{})});
-new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!iv.muted)iv.pause()}),{threshold:.2}).observe(vd);
+document.getElementById('ivp').onclick=()=>{iv.muted=false;iv.controls=true;vd.classList.add('on');iv.play().catch(()=>{})};
+iv.addEventListener('ended',()=>{iv.controls=false;iv.currentTime=0;vd.classList.remove('on')});
+new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)iv.pause()}),{threshold:.2}).observe(vd);
 
 // ===== HIRE FORM =====
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
