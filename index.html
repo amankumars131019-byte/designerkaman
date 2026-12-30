@@ -527,39 +527,39 @@ document.querySelectorAll('.card video').forEach(v=>{const c=v.closest('.card');
 // ===== BRAND PAGES (real client work; palettes measured from each brand's logo + my creatives) =====
 const PAL={"tdm": ["#1C1918", "#840C0D", "#F90202", "#826556", "#B39479"], "menzerna": ["#610205", "#AE1C1E", "#EF0A0A", "#DDB9B3", "#FAF9F9"], "fireball": ["#1F1615", "#9E182B", "#285174", "#B2CCEB", "#F9F9FA"], "wb": ["#2B2A29", "#02355B", "#625347", "#C5C9CB", "#F2F2F2"], "ruse": ["#000000", "#4E3E31", "#706456", "#968978", "#BBB1A3"], "jk": ["#000000", "#022053", "#114C8A", "#DA2128", "#D6D5DC"]};
 const CS={
- 'brand-tdm':{k:'tdm',n:'The Detailing Mafia',sec:'Car detailing · 220+ franchise studios',col:'#840C0D',role:'Concept, design',yr:'2024 – now',tools:'Photoshop',
+ 'brand-tdm':{k:'tdm',nc:['tdm-c1','tdm-c2'],n:'The Detailing Mafia',sec:'Car detailing · 220+ franchise studios',col:'#840C0D',role:'Concept, design',yr:'2024 – now',tools:'Photoshop',
   s:'Campaigns and carousels that sound like a brand called "Mafia"',
   ch:'Awareness-day posts all look the same: green leaves, smoke, a slogan. The Detailing Mafia needed posts people actually swipe through and share, in a voice that matches the name.',
   pr:['Framed the car as the accused: a case file, four charges, a verdict and a fix on every slide','Aged-paper texture, evidence photos with red markings and stamped type for a crime-file look','UltrashieldX PPF told as a hero car shot with one hard line: "made to be admired"'],
   gal:['tdm-case-file','tdm-charge-1','tdm-charge-2','tdm-charge-3','tdm-charge-4','tdm-admired']},
- 'brand-menzerna':{k:'menzerna',n:'Menzerna India',sec:'German polishing compounds · ManMachineWorks',col:'#AE1C1E',role:'Senior Graphic Designer',yr:'2024 – now',tools:'Photoshop, Illustrator',
+ 'brand-menzerna':{k:'menzerna',nc:['menzerna-c1','menzerna-c2'],n:'Menzerna India',sec:'German polishing compounds · ManMachineWorks',col:'#AE1C1E',role:'Senior Graphic Designer',yr:'2024 – now',tools:'Photoshop, Illustrator',
   s:'One launch system for a premium German polish range',
   ch:'Dozens of SKUs and a steady launch calendar. Each post has to sell one product fast, and the feed still has to look like one family.',
   pr:['A fixed skeleton: product name up top, hero bottle in the centre, 2–4 benefit callouts, one CTA','Brand red and lit studio backgrounds so it reads premium, not catalogue','Cut and gloss ratings as big numbers, the way detailers compare polishes'],
   gal:['menzerna-heavy-cut','menzerna-power-protect']},
- 'brand-fireball':{k:'fireball',n:'Fireball India',sec:'Korean ceramic coatings · ManMachineWorks',col:'#9E182B',role:'Senior Graphic Designer',yr:'2024 – now',tools:'Photoshop, Illustrator',
+ 'brand-fireball':{k:'fireball',nc:['fireball-c1','fireball-c2'],n:'Fireball India',sec:'Korean ceramic coatings · ManMachineWorks',col:'#9E182B',role:'Senior Graphic Designer',yr:'2024 – now',tools:'Photoshop, Illustrator',
   s:'Ceramic coating launches: water, glass and gloss',
   ch:'Coatings are invisible on a still image. The posts have to show protection, water beading and durability in one glance.',
   pr:['Same launch skeleton as Menzerna, cooler light and blue water textures for coatings','Durability and water-repellency as the two headline benefits','Bottle hero retouched on wet glass so the product feels like the result'],
   gal:['fireball-glass-shield','fireball-nano-coat']},
- 'brand-wb':{k:'wb',n:'WhiteBunnie',sec:'AI-first digital marketing agency',col:'#02355B',role:'Graphic Designer & Video Editor',yr:'2022 – 2024',tools:'Photoshop',
+ 'brand-wb':{k:'wb',nc:['wb-c1','wb-c2'],n:'WhiteBunnie',sec:'AI-first digital marketing agency',col:'#02355B',role:'Graphic Designer & Video Editor',yr:'2022 – 2024',tools:'Photoshop',
   s:'Positioning and proof posts for an agency selling visibility',
   ch:'An agency selling SEO and AI search has to look sharper than the agencies it competes with, and turn abstract services into something people stop for.',
   pr:['Strong visual metaphors: an eagle for attention, binoculars for visibility, a diver going deep for growth','Editorial type with one accent colour so the agency looks premium','Client results told as a swipeable story, cover first, then the data'],
   gal:['wb-attention','wb-binoculars','wb-dreambox','wb-dreambox-2']},
- 'brand-ruse':{k:'ruse',n:'Ruse',sec:'Pet apparel · "Pets simply love us"',col:'#4E3E31',role:'Freelance · social content',yr:'2021 – 2023',tools:'Photoshop',
+ 'brand-ruse':{k:'ruse',nc:['ruse-c1','ruse-c2'],n:'Ruse',sec:'Pet apparel · "Pets simply love us"',col:'#4E3E31',role:'Freelance · social content',yr:'2021 – 2023',tools:'Photoshop',
   s:'Lifestyle posts where the pet is the model',
   ch:'Pet tees are easy to show flat and hard to make people want. The feed needed moments owners recognise from their own homes.',
   pr:['Everyday scenes, Sunday naps and café dates, with the pet wearing the product','Handwritten-style titles on soft colour tags, warm natural light','A cheeky line per post so it gets shared, not just liked'],
   gal:['ruse-sunday','ruse-cafe']},
- 'brand-jk':{k:'jk',n:'JK Lakshmi Cement',sec:'Cement · corporate social',col:'#022053',role:'Freelance · social content',yr:'2021 – 2023',tools:'Photoshop',
+ 'brand-jk':{k:'jk',nc:['jk-c1','jk-c2'],n:'JK Lakshmi Cement',sec:'Cement · corporate social',col:'#022053',role:'Freelance · social content',yr:'2021 – 2023',tools:'Photoshop',
   s:'Brand moments that tie strength to the nation',
   ch:'A cement brand speaks about strength every day. Days like Indian Navy Day are the chance to say it with pride, not product.',
   pr:['A warship cutting through the sea, cement blocks in the foreground: strength shown, not claimed','Brand red and navy, the logo on a yellow tag as on site','One short line: "Built on strength. Driven by courage."'],
   gal:['jk-navy-day']}
 };
 const keys=Object.keys(CS);
-document.getElementById('bgrid').innerHTML=keys.map(k=>{const c=CS[k];return `<a class="bc rv" href="#${k}"><div class="t"><img class="p" src="${IM(c.gal[0])}" alt="${c.n} social post" loading="lazy"><div class="bar" style="background:${c.col}"><img src="logos/${c.k}.webp" alt="${c.n} logo"><div class="sw">${PAL[c.k].map(h=>`<i style="background:${h}"></i>`).join('')}</div></div></div></div><div class="cap"><div>${c.n}<div class="mute">${c.sec}</div></div><div class="mute">Identity · Social</div></div></a>`}).join('');
+document.getElementById('bgrid').innerHTML=keys.map(k=>{const c=CS[k];return `<a class="bc rv" href="#${k}"><div class="t"><img class="p" src="${IM(c.nc[0])}" alt="${c.n} social post" loading="lazy"><div class="bar" style="background:${c.col}"><img src="logos/${c.k}.webp" alt="${c.n} logo"><div class="sw">${PAL[c.k].map(h=>`<i style="background:${h}"></i>`).join('')}</div></div></div></div><div class="cap"><div>${c.n}<div class="mute">${c.sec}</div></div><div class="mute">Identity · Social</div></div></a>`}).join('');
 const cs=document.getElementById('case'),cin=document.getElementById('cin');
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const showCase=()=>{
@@ -574,7 +574,8 @@ const showCase=()=>{
    <div class="blk"><div class="mute">Typography</div><div><img class="ty" src="work/type-${c.k}.webp" alt="${c.n} headline type"><div style="margin-top:12px;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1">Forma DJR Display</div><div class="mute" style="margin-top:4px">Type family · headline type as used in the campaign</div></div></div>
    <div class="blk"><div class="mute">The brief</div><div>${c.ch}</div></div>
    <div class="blk"><div class="mute">What I did</div><div>${li(c.pr)}</div></div>
-   <div class="blk"><div class="mute">Social design</div><div class="gal">${c.gal.map(g=>`<div><img src="${IM(g)}" alt="${c.n} social post" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div></div>
+   <div class="blk"><div class="mute">New concepts</div><div><div class="gal">${c.nc.map(g=>`<div><img src="${IM(g)}" alt="${c.n} concept ad" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div><div class="mute" style="margin-top:6px">Self-initiated concepts, AI imagery + my layout</div></div></div>
+   <div class="blk"><div class="mute">Shipped work</div><div class="gal">${c.gal.map(g=>`<div><img src="${IM(g)}" alt="${c.n} social post" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div></div>
    <a class="nx" href="#${nk}"><span>Next brand: ${CS[nk].n}</span><span>→</span></a>`;
   cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden';
 };
