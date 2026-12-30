@@ -546,12 +546,12 @@ const CS={
   ch:'An agency selling SEO and AI search has to look sharper than the agencies it competes with, and turn abstract services into something people stop for.',
   pr:['Strong visual metaphors: an eagle for attention, binoculars for visibility, a diver going deep for growth','Editorial type with one accent colour so the agency looks premium','Client results told as a swipeable story, cover first, then the data'],
   gal:['wb-attention','wb-binoculars','wb-dreambox','wb-dreambox-2']},
- 'brand-ruse':{k:'ruse',n:'Ruse',sec:'Pet apparel · "Pets simply love us"',col:'#4E3E31',role:'Social content',yr:'2022 – 2024',tools:'Photoshop',
+ 'brand-ruse':{k:'ruse',n:'Ruse',sec:'Pet apparel · "Pets simply love us"',col:'#4E3E31',role:'Freelance · social content',yr:'2021 – 2023',tools:'Photoshop',
   s:'Lifestyle posts where the pet is the model',
   ch:'Pet tees are easy to show flat and hard to make people want. The feed needed moments owners recognise from their own homes.',
   pr:['Everyday scenes, Sunday naps and café dates, with the pet wearing the product','Handwritten-style titles on soft colour tags, warm natural light','A cheeky line per post so it gets shared, not just liked'],
   gal:['ruse-sunday','ruse-cafe']},
- 'brand-jk':{k:'jk',n:'JK Lakshmi Cement',sec:'Cement · corporate social',col:'#022053',role:'Social content',yr:'December 2024',tools:'Photoshop',
+ 'brand-jk':{k:'jk',n:'JK Lakshmi Cement',sec:'Cement · corporate social',col:'#022053',role:'Freelance · social content',yr:'2021 – 2023',tools:'Photoshop',
   s:'Brand moments that tie strength to the nation',
   ch:'A cement brand speaks about strength every day. Days like Indian Navy Day are the chance to say it with pride, not product.',
   pr:['A warship cutting through the sea, cement blocks in the foreground: strength shown, not claimed','Brand red and navy, the logo on a yellow tag as on site','One short line: "Built on strength. Driven by courage."'],
@@ -570,7 +570,7 @@ const showCase=()=>{
    <div class="lgp"><div style="background:#fff"><img src="logos/${c.k}.webp" alt="${c.n} logo"></div><div style="background:${c.col}"><img src="logos/${c.k}.webp" alt="${c.n} logo, reversed" style="filter:brightness(0) invert(1)"></div></div>
    <div class="meta"><div><div class="mute">Role</div>${c.role}</div><div><div class="mute">When</div>${c.yr}</div><div><div class="mute">Tools</div>${c.tools}</div></div>
    <div class="blk" style="margin-top:30px"><div class="mute">Colour palette</div><div class="pal">${PAL[c.k].map(h=>`<div style="background:${h};color:${lum(h)>.6?'#111':'#fff'}"><span>${h}</span></div>`).join('')}</div></div>
-   <div class="blk"><div class="mute">Typography</div><div><img class="ty" src="work/type-${c.k}.webp" alt="${c.n} headline type"><div class="mute" style="margin-top:6px">Headline type as used in the campaign</div></div></div>
+   <div class="blk"><div class="mute">Typography</div><div><img class="ty" src="work/type-${c.k}.webp" alt="${c.n} headline type"><div style="margin-top:12px;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;line-height:1">Forma DJR Display</div><div class="mute" style="margin-top:4px">Type family · headline type as used in the campaign</div></div></div>
    <div class="blk"><div class="mute">The brief</div><div>${c.ch}</div></div>
    <div class="blk"><div class="mute">What I did</div><div>${li(c.pr)}</div></div>
    <div class="blk"><div class="mute">Social design</div><div class="gal">${c.gal.map(g=>`<div><img src="${IM(g)}" alt="${c.n} social post" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div></div>
