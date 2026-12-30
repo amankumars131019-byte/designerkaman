@@ -37,8 +37,8 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 <nav>
   <a class="pill" href="#">designerkaman</a>
   <div class="r">
-    <a class="pill" href="#" data-go="work">work</a>
-    <a class="pill" href="#" data-go="cases">case studies</a>
+    <a class="pill" href="#" data-go="top">work</a>
+    <a class="pill" href="#" data-go="work">brands</a>
     <a class="pill" href="#" data-go="ai">intro</a>
     <a class="pill" href="#" data-go="about">about</a>
     <a class="pill" href="Aman-Kumar-Resume.pdf" download="Aman-Kumar-Resume.pdf" target="_blank" rel="noopener">resume ↓</a>
@@ -90,7 +90,7 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
     <div class="who rv"><span class="ph" style="background:url(work/aman-avatar.webp) center/cover"></span><span>Aman Kumar</span><i></i><span class="mute">Available</span></div>
     <h1 class="rv">Creative lead for brand, social &amp; motion. <span>Powered by AI.</span></h1>
     <p class="mute rv">6+ years of design and video. Right now I lead creative for 6+ automotive care brands at ManMachineWorks: reels, franchise branding, campaigns and AI video.</p>
-    <div class="b rv"><a class="cta" href="#" data-go="hire">Hire me</a><a class="cta ghost" href="#" data-go="cases">See case studies <span class="ar">→</span></a><a class="cta ghost" href="Aman-Kumar-Resume.pdf" download="Aman-Kumar-Resume.pdf" target="_blank" rel="noopener">Download resume <span class="ar">↓</span></a></div>
+    <div class="b rv"><a class="cta" href="#" data-go="hire">Hire me</a><a class="cta ghost" href="#" data-go="work">See brand work <span class="ar">→</span></a><a class="cta ghost" href="Aman-Kumar-Resume.pdf" download="Aman-Kumar-Resume.pdf" target="_blank" rel="noopener">Download resume <span class="ar">↓</span></a></div>
     <div class="trust mute"><span>Worked with</span><b>Menzerna</b><b>Fireball</b><b>The Detailing Mafia</b><b>WhiteBunnie</b><b>JK Lakshmi Cement</b></div>
     <div class="stats" id="stats">
       <div class="rv"><b data-n="6" data-s="+">0</b><span class="mute">years in design &amp; video</span></div>
@@ -110,6 +110,7 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .lg b{position:absolute;inset:0 0 30px;display:grid;place-items:center;font-weight:500;font-size:19px;color:var(--mute);letter-spacing:-.02em}
 .lg i{position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .lg span{font-size:13px;color:var(--mute)}
+.lg img{position:absolute;left:24px;right:24px;top:14px;bottom:36px;width:calc(100% - 48px);height:calc(100% - 50px);object-fit:contain}
 </style>
 <section id="clients" aria-label="Clients"><div class="track" id="track"></div></section>
 
@@ -133,7 +134,17 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 </style>
-<section id="work" aria-label="Selected work"><div class="mas" id="mas"></div></section>
+<style>
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;row-gap:26px}
+@media(max-width:900px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bc{display:block;cursor:none}
+.bc .t{aspect-ratio:4/5;border-radius:8px;position:relative;overflow:hidden}
+.bc .t img.l{position:absolute;left:18%;right:18%;top:0;bottom:0;margin:auto;width:64%;height:30%;object-fit:contain;filter:brightness(0) invert(1);transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.bc .t img.p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.bc:hover .t img.p{opacity:1;transform:none}.bc:hover .t img.l{opacity:0;transform:scale(.94)}
+.bc .sw{position:absolute;left:12px;bottom:12px;display:flex;gap:4px}.bc .sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.5)}
+</style>
+<section id="work" aria-label="Brands"><h2 class="h" style="padding-left:2px">Brands I design for — identity, palette, type and social</h2><div class="bgrid" id="bgrid"></div></section>
 
 <style>
 #ai .wrap{max-width:1100px;margin:0 auto}
@@ -168,10 +179,6 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;row-gap:22px}
 @media(max-width:800px){.cs{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="cases" class="sec" aria-label="Case studies" style="padding-left:6px;padding-right:6px">
-  <h2 class="h" style="padding-left:2px">Case studies</h2>
-  <div class="cs" id="cs"></div>
-</section>
 
 <style>
 #more{padding:120px 6px 0}
@@ -188,7 +195,6 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .sy .row6 span{position:absolute;left:8px;bottom:8px;font-size:12px;background:rgba(255,255,255,.85);color:#111;border-radius:99px;padding:2px 8px}
 @media(max-width:800px){.sy .row6{grid-template-columns:repeat(2,minmax(0,1fr))}.sy .row6>div:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:4/5}}
 </style>
-<section id="more" aria-label="Brand systems"><h2 class="h" style="padding-left:2px">Series &amp; systems — one idea, many posts</h2><div class="sys" id="sys"></div></section>
 
 <style>
 .band{margin:150px 6px 0;border-radius:18px;background:radial-gradient(70% 90% at 85% 10%,#5c6bff,#2a3bff 50%,#16208f);color:#fff;padding:clamp(48px,8vw,110px) clamp(18px,5vw,70px);text-align:center;position:relative;overflow:hidden}
@@ -339,7 +345,7 @@ footer{padding:150px 8px 90px}
 </style>
 <footer>
   <div class="fc">
-    <div><span style="color:var(--ink)">designerkaman</span><a href="#" data-go="work">work</a><a href="#" data-go="cases">case studies</a><a href="#" data-go="ai">intro</a><a href="#" data-go="about">about</a></div>
+    <div><span style="color:var(--ink)">designerkaman</span><a href="#" data-go="work">work</a><a href="#" data-go="work">brands</a><a href="#" data-go="ai">intro</a><a href="#" data-go="about">about</a></div>
     <div><span>social</span><a href="https://www.behance.net/amankumargraphics" target="_blank" rel="noopener">behance</a><a href="#" data-go="hire">linkedin</a><a href="#" data-go="hire">instagram @designerkaman</a><a href="Aman-Kumar-Resume.pdf" download="Aman-Kumar-Resume.pdf" target="_blank" rel="noopener">resume (pdf)</a></div>
     <div class="em"><span>email</span><span>amankumarsunpath@gmail.com</span></div>
     <div><span>based in</span><span>Ghaziabad, Delhi NCR</span><span>open to remote</span></div>
@@ -371,11 +377,14 @@ footer{padding:150px 8px 90px}
 .case .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:10px}
 .case .gal div{aspect-ratio:4/5;border-radius:6px;position:relative;overflow:hidden}
 .case .nx{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
-@media(max-width:640px){.case .blk{grid-template-columns:minmax(0,1fr);gap:6px}.case .meta{grid-template-columns:minmax(0,1fr)}}
+.case .lgp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:22px 0 6px}.case .lgp div{aspect-ratio:16/10;border-radius:8px;display:grid;place-items:center}.case .lgp img{width:62%;height:46%;object-fit:contain}
+.case .pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.case .pal div{aspect-ratio:3/4;border-radius:6px;display:flex;align-items:flex-end;padding:8px;font-size:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.case .ty{width:100%;border-radius:6px;display:block}
+@media(max-width:640px){.case .lgp{grid-template-columns:minmax(0,1fr)}.case .blk{grid-template-columns:minmax(0,1fr);gap:6px}.case .meta{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="float off" id="float"><a class="cta" href="#" data-go="hire">Hire me</a></div>
 <div class="cur" id="cur">view</div>
-<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case study"><a class="pill x" href="#" id="cx">close ✕</a><div class="in" id="cin"></div></div>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Brand page"><a class="pill x" href="#" id="cx">close ✕</a><div class="in" id="cin"></div></div>
 
 <style>
 /* ===== MOBILE POLISH ===== */
@@ -504,52 +513,68 @@ const setP=v=>{paused=v;try{v?bgv.pause():bgv.play().catch(()=>{})}catch(e){};do
 pb.onclick=()=>setP(!paused);setP(paused);
 
 // ===== MARQUEE =====
-const C=[['ManMachineWorks','6+ brands led'],['Menzerna India','Product launches'],['Fireball India','Ceramic range'],['The Detailing Mafia','Campaigns'],['Exppress Car Wash','Franchise branding'],['JK Lakshmi Cement','Corporate social'],['WhiteBunnie','Agency, 2 years'],['MN Brow Lash (US)','Beauty academy'],['Ruse','Pet apparel'],['Continuum','Editorial design']];
-const lg=C.map(([n,s])=>`<div class="lg"><i></i><b>${n}</b><span>${s}</span></div>`).join('');
+const C=[['ManMachineWorks','6+ brands led','mmw'],['Menzerna India','Product launches','menzerna'],['Fireball India','Ceramic range','fireball'],['The Detailing Mafia','Campaigns','tdm'],['Exppress Car Wash','Franchise branding','ecw'],['JK Lakshmi Cement','Corporate social','jk'],['WhiteBunnie','Agency, 2 years','wb'],['MN Brow Lash (US)','Beauty academy','mnbrow'],['Ruse','Pet apparel','ruse'],['Continuum','Editorial design','']];
+const lg=C.map(([n,s,k])=>`<div class="lg"><i></i>${k?`<img src="logos/${k}.webp" alt="${n} logo" loading="lazy">`:`<b>${n}</b>`}<span>${s}</span></div>`).join('');
 document.getElementById('track').innerHTML=lg+lg;
 
 // ===== WORK GRIDS (v = has reel: plays on hover) =====
 const card=(p,ar,sz,href)=>`<a class="card rv" href="${href||'#'}"><div class="art" style="aspect-ratio:${ar}">${art(p,sz)}${p.video?`<video src="${p.video}" muted loop playsinline preload="none"></video>`:p.v?'<div class="reel"></div>':''}${p.v||p.video?'<span class="badge">▶ reel</span>':''}</div><div class="cap"><div>${p.n}<div class="mute">${p.d}</div></div><div class="mute">${p.t}</div></div></a>`;
 const big='clamp(46px,8vw,124px)';
-document.getElementById('mas').innerHTML=P.map(p=>card(p,'4/5','10px')).join('');
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-document.getElementById('sys').innerHTML=SYS.map(g=>`<div class="sy rv"><div class="hd"><b>${g.n}</b><span class="mute">${g.d}</span></div><div class="row6" style="--n:${g.items.length}">${g.items.map(([k,t])=>`<div><img src="${IM(k)}" alt="${g.n}: ${t}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><span>${t}</span></div>`).join('')}</div></div>`).join('');
 document.querySelectorAll('.card video').forEach(v=>{const c=v.closest('.card');c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause())});
 
-// ===== CASE STUDIES (facts from resume + Behance) =====
+// ===== BRAND PAGES (real client work; palettes measured from each brand's logo + my creatives) =====
+const PAL={"tdm": ["#1C1918", "#840C0D", "#F90202", "#826556", "#B39479"], "menzerna": ["#610205", "#AE1C1E", "#EF0A0A", "#DDB9B3", "#FAF9F9"], "fireball": ["#1F1615", "#9E182B", "#285174", "#B2CCEB", "#F9F9FA"], "wb": ["#2B2A29", "#02355B", "#625347", "#C5C9CB", "#F2F2F2"], "ruse": ["#000000", "#4E3E31", "#706456", "#968978", "#BBB1A3"], "jk": ["#000000", "#022053", "#114C8A", "#DA2128", "#D6D5DC"]};
 const CS={
- 'case-tdm':{p:{...P[4]},t:'The State vs Your Car',s:'A Pollution Control Day carousel for The Detailing Mafia, told as a court case',role:'Concept, design',yr:'December 2026',tools:'Photoshop',
-  ch:'National Pollution Control Day posts all look the same: green leaves, smoke, a slogan. The Detailing Mafia needed one that people would actually swipe through and share, in a voice that matches a brand called "Mafia".',
-  pr:['Framed the car as the accused: a case file, four charges, a verdict and a fix on every slide','Aged-paper texture, evidence photos with red markings and stamped type for a crime-file look','Every slide ends on a hook that pulls you to the next charge, and the last one closes the case'],
-  out:['A 5-slide carousel: cover plus four charges (tired engine, soft tyres, idling, no valid PUC)','A clear, useful fix on every slide, so the post is worth saving','A template the brand can reuse for any awareness day'],
+ 'brand-tdm':{k:'tdm',n:'The Detailing Mafia',sec:'Car detailing · 220+ franchise studios',col:'#840C0D',role:'Concept, design',yr:'2024 – now',tools:'Photoshop',
+  s:'Campaigns and carousels that sound like a brand called "Mafia"',
+  ch:'Awareness-day posts all look the same: green leaves, smoke, a slogan. The Detailing Mafia needed posts people actually swipe through and share, in a voice that matches the name.',
+  pr:['Framed the car as the accused: a case file, four charges, a verdict and a fix on every slide','Aged-paper texture, evidence photos with red markings and stamped type for a crime-file look','UltrashieldX PPF told as a hero car shot with one hard line: "made to be admired"'],
   gal:['tdm-case-file','tdm-charge-1','tdm-charge-2','tdm-charge-3','tdm-charge-4','tdm-admired']},
- 'case-mmw':{p:{...P[2]},t:'Menzerna + Fireball launches',s:'One product-launch system for the ManMachineWorks range',role:'Senior Graphic Designer',yr:'2024 – now',tools:'Photoshop, Illustrator',
-  ch:'Two premium brands (German polishes and Korean ceramic coatings), dozens of SKUs and a steady launch calendar. Each post has to sell one product fast, and the feed still has to look like one family.',
-  pr:['A fixed skeleton: product name up top, hero bottle in the centre, 2–4 benefit callouts, one CTA','Brand colour and lighting change per product, the structure stays the same','Product shots retouched and set on rich, lit backgrounds so they feel premium, not catalogue'],
-  out:['Launch posts across the Menzerna and Fireball ranges','Faster turnaround: new SKUs drop into the system','A consistent, recognisable feed for both brands'],
-  gal:['menzerna-heavy-cut','menzerna-power-protect','fireball-glass-shield','fireball-nano-coat']},
- 'case-wb':{p:{...P[1]},t:'WhiteBunnie agency content',s:'Positioning and proof posts for an AI digital marketing agency',role:'Graphic Designer & Video Editor',yr:'2022 – 2024',tools:'Photoshop',
+ 'brand-menzerna':{k:'menzerna',n:'Menzerna India',sec:'German polishing compounds · ManMachineWorks',col:'#AE1C1E',role:'Senior Graphic Designer',yr:'2024 – now',tools:'Photoshop, Illustrator',
+  s:'One launch system for a premium German polish range',
+  ch:'Dozens of SKUs and a steady launch calendar. Each post has to sell one product fast, and the feed still has to look like one family.',
+  pr:['A fixed skeleton: product name up top, hero bottle in the centre, 2–4 benefit callouts, one CTA','Brand red and lit studio backgrounds so it reads premium, not catalogue','Cut and gloss ratings as big numbers, the way detailers compare polishes'],
+  gal:['menzerna-heavy-cut','menzerna-power-protect']},
+ 'brand-fireball':{k:'fireball',n:'Fireball India',sec:'Korean ceramic coatings · ManMachineWorks',col:'#9E182B',role:'Senior Graphic Designer',yr:'2024 – now',tools:'Photoshop, Illustrator',
+  s:'Ceramic coating launches: water, glass and gloss',
+  ch:'Coatings are invisible on a still image. The posts have to show protection, water beading and durability in one glance.',
+  pr:['Same launch skeleton as Menzerna, cooler light and blue water textures for coatings','Durability and water-repellency as the two headline benefits','Bottle hero retouched on wet glass so the product feels like the result'],
+  gal:['fireball-glass-shield','fireball-nano-coat']},
+ 'brand-wb':{k:'wb',n:'WhiteBunnie',sec:'AI-first digital marketing agency',col:'#02355B',role:'Graphic Designer & Video Editor',yr:'2022 – 2024',tools:'Photoshop',
+  s:'Positioning and proof posts for an agency selling visibility',
   ch:'An agency selling SEO and AI search has to look sharper than the agencies it competes with, and turn abstract services into something people stop for.',
-  pr:['Strong visual metaphors: an eagle for attention, binoculars for visibility, a diver going deep for growth','Editorial type and a restrained palette so the agency looks premium','Client results told as a swipeable story, cover first, then the data'],
-  out:['Positioning posts for the agency\'s own feed','Client case-study carousels (Dreambox)','A consistent agency look across topics'],
-  gal:['wb-attention','wb-binoculars','wb-dreambox','wb-dreambox-2']}
+  pr:['Strong visual metaphors: an eagle for attention, binoculars for visibility, a diver going deep for growth','Editorial type with one accent colour so the agency looks premium','Client results told as a swipeable story, cover first, then the data'],
+  gal:['wb-attention','wb-binoculars','wb-dreambox','wb-dreambox-2']},
+ 'brand-ruse':{k:'ruse',n:'Ruse',sec:'Pet apparel · "Pets simply love us"',col:'#4E3E31',role:'Social content',yr:'2022 – 2024',tools:'Photoshop',
+  s:'Lifestyle posts where the pet is the model',
+  ch:'Pet tees are easy to show flat and hard to make people want. The feed needed moments owners recognise from their own homes.',
+  pr:['Everyday scenes, Sunday naps and café dates, with the pet wearing the product','Handwritten-style titles on soft colour tags, warm natural light','A cheeky line per post so it gets shared, not just liked'],
+  gal:['ruse-sunday','ruse-cafe']},
+ 'brand-jk':{k:'jk',n:'JK Lakshmi Cement',sec:'Cement · corporate social',col:'#022053',role:'Social content',yr:'December 2024',tools:'Photoshop',
+  s:'Brand moments that tie strength to the nation',
+  ch:'A cement brand speaks about strength every day. Days like Indian Navy Day are the chance to say it with pride, not product.',
+  pr:['A warship cutting through the sea, cement blocks in the foreground: strength shown, not claimed','Brand red and navy, the logo on a yellow tag as on site','One short line: "Built on strength. Driven by courage."'],
+  gal:['jk-navy-day']}
 };
 const keys=Object.keys(CS);
-document.getElementById('cs').innerHTML=keys.map(k=>{const c=CS[k];return card({...c.p,n:c.t,d:c.s,t:'Case study'},'4/3','clamp(40px,6vw,90px)','#'+k)}).join('');
+document.getElementById('bgrid').innerHTML=keys.map(k=>{const c=CS[k];return `<a class="bc rv" href="#${k}"><div class="t" style="background:${c.col}"><img class="p" src="${IM(c.gal[0])}" alt="${c.n} social post" loading="lazy"><img class="l" src="logos/${c.k}.webp" alt="${c.n} logo"><div class="sw">${PAL[c.k].map(h=>`<i style="background:${h}"></i>`).join('')}</div></div><div class="cap"><div>${c.n}<div class="mute">${c.sec}</div></div><div class="mute">Identity · Social</div></div></a>`}).join('');
 const cs=document.getElementById('case'),cin=document.getElementById('cin');
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const showCase=()=>{
   const k=location.hash.slice(1),c=CS[k];
   if(!c){cs.classList.remove('on');document.body.style.overflow='';return}
-  const p=c.p,nk=keys[(keys.indexOf(k)+1)%keys.length];
-  cin.innerHTML=`<div class="mute">Case study</div><h1>${c.t}</h1><div class="mute" style="margin-top:8px">${c.s}</div>
-   <div class="hero3">${c.gal.slice(0,3).map(k=>`<img src="${IM(k)}" alt="${c.t}">`).join('')}</div>
+  const nk=keys[(keys.indexOf(k)+1)%keys.length];
+  const lum=h=>{const n=parseInt(h.slice(1),16);return (0.2126*(n>>16)+0.7152*((n>>8)&255)+0.0722*(n&255))/255};
+  cin.innerHTML=`<div class="mute">Brand · ${c.sec}</div><h1>${c.n}</h1><div class="mute" style="margin-top:8px">${c.s}</div>
+   <div class="lgp"><div style="background:#fff"><img src="logos/${c.k}.webp" alt="${c.n} logo"></div><div style="background:${c.col}"><img src="logos/${c.k}.webp" alt="${c.n} logo, reversed" style="filter:brightness(0) invert(1)"></div></div>
    <div class="meta"><div><div class="mute">Role</div>${c.role}</div><div><div class="mute">When</div>${c.yr}</div><div><div class="mute">Tools</div>${c.tools}</div></div>
-   <div class="blk" style="margin-top:30px"><div class="mute">The challenge</div><div>${c.ch}</div></div>
-   <div class="blk"><div class="mute">The process</div><div>${li(c.pr)}</div></div>
-   <div class="blk"><div class="mute">What shipped</div><div>${li(c.out)}</div></div>
-   <div class="blk"><div class="mute">Gallery</div><div class="gal">${c.gal.map(k=>`<div><img src="${IM(k)}" alt="${c.t}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div></div>
-   <a class="nx" href="#${nk}"><span>Next: ${CS[nk].t}</span><span>→</span></a>`;
+   <div class="blk" style="margin-top:30px"><div class="mute">Colour palette</div><div class="pal">${PAL[c.k].map(h=>`<div style="background:${h};color:${lum(h)>.6?'#111':'#fff'}"><span>${h}</span></div>`).join('')}</div></div>
+   <div class="blk"><div class="mute">Typography</div><div><img class="ty" src="work/type-${c.k}.webp" alt="${c.n} headline type"><div class="mute" style="margin-top:6px">Headline type as used in the campaign</div></div></div>
+   <div class="blk"><div class="mute">The brief</div><div>${c.ch}</div></div>
+   <div class="blk"><div class="mute">What I did</div><div>${li(c.pr)}</div></div>
+   <div class="blk"><div class="mute">Social design</div><div class="gal">${c.gal.map(g=>`<div><img src="${IM(g)}" alt="${c.n} social post" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>`).join('')}</div></div>
+   <a class="nx" href="#${nk}"><span>Next brand: ${CS[nk].n}</span><span>→</span></a>`;
   cs.classList.add('on');cs.scrollTop=0;document.body.style.overflow='hidden';
 };
 addEventListener('hashchange',showCase);showCase();
@@ -581,7 +606,7 @@ const S=[
 document.getElementById('svl').innerHTML=S.map(x=>`<a class="sv rv${x.w?' wide':''}" href="#" data-go="hire"><span class="ar">↗</span><div><h3>${x.t}</h3><p>${x.d}</p></div><div class="tg">${x.g.map(t=>`<span>${t}</span>`).join('')}</div></a>`).join('');
 
 // ===== IN-PAGE NAV =====
-const ids={work:'work',cases:'cases',ai:'ai',about:'about',hire:'hire'};
+const ids={top:'top',work:'work',cases:'work',ai:'ai',about:'about',hire:'hire'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();
   if(cs.classList.contains('on')){history.replaceState(null,'',' ');showCase()}
   document.getElementById(ids[a.dataset.go]).scrollIntoView({behavior:'smooth'})});
