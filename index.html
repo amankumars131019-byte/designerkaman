@@ -138,11 +138,12 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;row-gap:26px}
 @media(max-width:900px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bc{display:block;cursor:none}
-.bc .t{aspect-ratio:4/5;border-radius:8px;position:relative;overflow:hidden}
-.bc .t img.l{position:absolute;left:18%;right:18%;top:0;bottom:0;margin:auto;width:64%;height:30%;object-fit:contain;filter:brightness(0) invert(1);transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1)}
-.bc .t img.p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.bc:hover .t img.p{opacity:1;transform:none}.bc:hover .t img.l{opacity:0;transform:scale(.94)}
-.bc .sw{position:absolute;left:12px;bottom:12px;display:flex;gap:4px}.bc .sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.5)}
+.bc .t{aspect-ratio:4/5;border-radius:8px;position:relative;overflow:hidden;background:#111}
+.bc .t img.p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.bc:hover .t img.p{transform:scale(1.04)}
+.bc .bar{position:absolute;left:8px;right:8px;bottom:8px;height:58px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bc .bar img{height:26px;max-width:58%;object-fit:contain;filter:brightness(0) invert(1)}
+.bc .sw{display:flex;gap:4px}.bc .sw i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
 </style>
 <section id="work" aria-label="Brands"><h2 class="h" style="padding-left:2px">Brands I design for — identity, palette, type and social</h2><div class="bgrid" id="bgrid"></div></section>
 
@@ -513,7 +514,7 @@ const setP=v=>{paused=v;try{v?bgv.pause():bgv.play().catch(()=>{})}catch(e){};do
 pb.onclick=()=>setP(!paused);setP(paused);
 
 // ===== MARQUEE =====
-const C=[['ManMachineWorks','6+ brands led','mmw'],['Menzerna India','Product launches','menzerna'],['Fireball India','Ceramic range','fireball'],['The Detailing Mafia','Campaigns','tdm'],['Exppress Car Wash','Franchise branding','ecw'],['JK Lakshmi Cement','Corporate social','jk'],['WhiteBunnie','Agency, 2 years','wb'],['MN Brow Lash (US)','Beauty academy','mnbrow'],['Ruse','Pet apparel','ruse'],['Continuum','Editorial design','']];
+const C=[['ManMachineWorks','6+ brands led','mmw'],['Menzerna India','Product launches','menzerna'],['Fireball India','Ceramic range','fireball'],['The Detailing Mafia','Campaigns','tdm'],['Exppress Car Wash','Franchise branding','ecw'],['JK Lakshmi Cement','Corporate social','jk'],['WhiteBunnie','Agency, 2 years','wb'],['MN Brow Lash (US)','Beauty academy','mnbrow'],['Ruse','Pet apparel','ruse'],['Continuum','Editorial design','continuum']];
 const lg=C.map(([n,s,k])=>`<div class="lg"><i></i>${k?`<img src="logos/${k}.webp" alt="${n} logo" loading="lazy">`:`<b>${n}</b>`}<span>${s}</span></div>`).join('');
 document.getElementById('track').innerHTML=lg+lg;
 
@@ -558,7 +559,7 @@ const CS={
   gal:['jk-navy-day']}
 };
 const keys=Object.keys(CS);
-document.getElementById('bgrid').innerHTML=keys.map(k=>{const c=CS[k];return `<a class="bc rv" href="#${k}"><div class="t" style="background:${c.col}"><img class="p" src="${IM(c.gal[0])}" alt="${c.n} social post" loading="lazy"><img class="l" src="logos/${c.k}.webp" alt="${c.n} logo"><div class="sw">${PAL[c.k].map(h=>`<i style="background:${h}"></i>`).join('')}</div></div><div class="cap"><div>${c.n}<div class="mute">${c.sec}</div></div><div class="mute">Identity · Social</div></div></a>`}).join('');
+document.getElementById('bgrid').innerHTML=keys.map(k=>{const c=CS[k];return `<a class="bc rv" href="#${k}"><div class="t"><img class="p" src="${IM(c.gal[0])}" alt="${c.n} social post" loading="lazy"><div class="bar" style="background:${c.col}"><img src="logos/${c.k}.webp" alt="${c.n} logo"><div class="sw">${PAL[c.k].map(h=>`<i style="background:${h}"></i>`).join('')}</div></div></div></div><div class="cap"><div>${c.n}<div class="mute">${c.sec}</div></div><div class="mute">Identity · Social</div></div></a>`}).join('');
 const cs=document.getElementById('case'),cin=document.getElementById('cin');
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const showCase=()=>{
