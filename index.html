@@ -135,17 +135,22 @@ nav .r{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .rv.in{opacity:1;transform:none}
 </style>
 <style>
-.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;row-gap:26px}
-@media(max-width:900px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bc{display:block;cursor:none}
-.bc .t{aspect-ratio:4/5;border-radius:8px;position:relative;overflow:hidden;background:#111}
-.bc .t img.p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.bc:hover .t img.p{transform:scale(1.04)}
-.bc .bar{position:absolute;left:8px;right:8px;bottom:8px;height:58px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.bc .bar img{height:26px;max-width:58%;object-fit:contain;filter:brightness(0) invert(1)}
-.bc .sw{display:flex;gap:4px}.bc .sw i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.brs{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;background:var(--card);border-radius:10px;padding:22px;cursor:none;transition:background .3s}
+.br:hover{background:#e2ded7}
+.br .binf{display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+.br .lo{height:46px;display:flex;align-items:center}.br .lo img{max-height:46px;max-width:220px;object-fit:contain}
+.br h3{font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;margin:18px 0 4px}
+.br .sw{display:flex;gap:4px;margin:16px 0 10px}.br .sw i{width:30px;height:30px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.br .go{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:var(--ink)}.br .go span{transition:transform .3s}.br:hover .go span{transform:translateX(4px)}
+.br .inf div,.br div{background:none;padding:0;border-radius:0;box-shadow:none;margin:0}.br .mute{padding:0}
+.br .sw{margin:16px 0 10px!important}.br .go{margin-top:18px!important}
+.br .cr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.br .cr img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.br:hover .cr img{transform:translateY(-3px)}
+@media(max-width:900px){.br{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}.br .cr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.br .cr img{width:62%;flex:none;scroll-snap-align:start}}
 </style>
-<section id="work" aria-label="Brands"><h2 class="h" style="padding-left:2px">Brands I design for — identity, palette, type and social</h2><div class="bgrid" id="bgrid"></div></section>
+<section id="work" aria-label="Brands"><h2 class="h" style="padding-left:2px">Brands I design for — identity, palette, type and social</h2><div class="brs" id="bgrid"></div></section>
 <style>
 #reels{padding:120px 6px 0}
 .rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:1100px;margin:0 auto}
@@ -572,7 +577,7 @@ const CS={
   gal:['jk-navy-day']}
 };
 const keys=Object.keys(CS);
-document.getElementById('bgrid').innerHTML=keys.map(k=>{const c=CS[k];return `<a class="bc rv" href="#${k}"><div class="t"><img class="p" src="${IM('board-'+c.k)}" alt="${c.n} social post" loading="lazy"></div></div><div class="cap"><div>${c.n}<div class="mute">${c.sec}</div></div><div class="mute">Identity · Social</div></div></a>`}).join('');
+document.getElementById('bgrid').innerHTML=keys.map(k=>{const c=CS[k];let imgs=[...new Set([c.gal[0],c.nc[0],c.gal[1],c.nc[1]].filter(Boolean))];if(imgs.length<4)imgs.push('board-'+c.k);return `<a class="br rv" href="#${k}"><div class="binf"><div><div class="lo"><img src="logos/${c.k}.webp" alt="${c.n} logo"></div><h3>${c.n}</h3><div class="mute">${c.sec}</div><div class="sw">${PAL[c.k].map(h=>`<i style="background:${h}" title="${h}"></i>`).join('')}</div><div class="mute" style="font-size:13px">Type · Forma DJR Display</div></div><div class="go">View brand <span>→</span></div></div><div class="cr">${imgs.map(g=>`<img src="${IM(g)}" alt="${c.n} creative" loading="lazy">`).join('')}</div></a>`}).join('');
 const cs=document.getElementById('case'),cin=document.getElementById('cin');
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const showCase=()=>{
